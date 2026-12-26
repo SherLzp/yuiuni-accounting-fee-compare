@@ -30,6 +30,15 @@ This calculator contains no copied competitor quotes or automatically selected Y
 
 For the actual current service scope and prices, visit [YUIUNI pricing](https://yuiuni.co.jp/ja/pricing/). Corporate annual-only closing includes the covered year's bookkeeping preparation; ongoing advisory is a different scope. Confirm each quote before comparing it.
 
+## Online Japanese comparison simulator & Excel handover kit (no sign-up)
+
+- [YUIUNI 税理士費用の年間総額比較・節税体制シミュレーター](https://yuiuni.co.jp/ja/tools/zeirishi-fee-comparison/): Compare YUIUNI's fixed annual-turnover fees with your own competitor quotes (with explicit same-scope confirmation), in-house bookkeeping labor costs, and pre-closing tax-saving timelines in 30 seconds without registration.
+- [YUIUNI 丸投げ引継ぎ・初年度節税チェックExcelキット](https://yuiuni.co.jp/ja/tools/zeirishi-handover-kit/): Free offline Excel templates (blank + simulated sample) covering 12-month quote comparison, first-year tax-saving deadlines (including the 2026 under-400k yen small depreciable asset rule), stalled cloud-accounting handover, and 12-item accountant switching checklists.
+- Related practical guides (Japanese):
+  - [新設法人1期目の税理士選び：月次 vs 単独決算と初年度節税・届出7選](https://yuiuni.co.jp/ja/insights/new-company-first-year-tax-saving-and-fee-guide/)
+  - [freee・マネーフォワード・弥生の入力停滞からの丸投げ移行ガイド](https://yuiuni.co.jp/ja/insights/cloud-accounting-stalled-marunage-tax-saving/)
+  - [税理士紹介サイトと料金公開事務所への直接依頼の違い・見積り比較5軸](https://yuiuni.co.jp/ja/insights/tax-referral-site-vs-direct-fixed-fee-comparison/)
+
 ## Privacy and support
 
 Read [privacy.html](privacy.html). Questions: [YUIUNI contact](https://yuiuni.co.jp/ja/consultation/).
