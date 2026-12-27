@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>個人事業主 年商1,000万円超の法人成り vs 個人継続 3軸比較ツール（2026年法令版） | YUIUNI</title>
+<meta name="description" content="令和8年（2026年）国税庁一次法令（基礎控除最大104万円・給与所得控除最低74万円）、社会保険、分年インボイス3割特例、税理士年間総額を登録不要・ローカル完結で3軸比較する無料ツール。">
+<link rel="stylesheet" href="style.css">
+<style>
+body{min-width:0}
+.subnav{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;margin-top:12px}
+.hint{font-size:14px;color:#4a5568;margin-top:4px}
+fieldset+fieldset{margin-top:16px}
+.quotes fieldset+fieldset{margin-top:0}
+select{width:100%}
+header select{width:auto}
+</style>
+<script type="module" src="sole-vs-corp-app.mjs"></script>
+</head>
+<body><main>
+<header>
+  <a href="https://yuiuni.co.jp/ja/" target="_blank" rel="noopener noreferrer">YUIUNI</a>
+  <label for="language">Language</label>
+  <select id="language" name="language"><option value="ja">日本語</option><option value="en">English</option></select>
+</header>
+<nav class="subnav" aria-label="Tool navigation">
+  <a href="index.html" data-ja="← 見積り総額比較ツールへ" data-en="← Back to Annual Fee Compare">← 見積り総額比較ツールへ</a>
+  <a href="sole-vs-corp-checklist.csv" download data-ja="3軸チェック表CSVをダウンロード" data-en="Download 3-Axis Checklist CSV">3軸チェック表CSVをダウンロード</a>
+</nav>
+
+<p class="eyebrow">FREE · LOCAL · 2026 NTA TABLES · NO SIGN-UP</p>
+<h1 data-ja="年商1,000万円超：個人継続 vs 法人成りを3軸で検算する。" data-en="Over ¥10M turnover: verify staying sole proprietor vs incorporating on 3 axes.">年商1,000万円超：個人継続 vs 法人成りを3軸で検算する。</h1>
+<p data-ja="令和8年（2026年）4月1日以後開始する完全12か月事業年度（適格中小法人・税額控除なし）を対象に、令和8年12月1日施行の基礎控除・給与所得控除、法人国税、ユーザー入力の社会保険・地方税、分年インボイス確認、および各税基に1回算入した税理士会計費用をブラウザ内だけで比較します。入力値は保存も送信もしません。" data-en="Local browser-only 3-axis model for a full 12-month fiscal year starting on/after 2026-04-01 (eligible SME, no tax credits): 2026-12-01 NTA basic/salary deductions, SME corporate national taxes, user-entered social insurance/local taxes, per-year Invoice checks, and accounting fees deducted once in each tax base. No data is stored or sent.">令和8年（2026年）4月1日以後開始する完全12か月事業年度（適格中小法人・税額控除なし）を対象に、令和8年12月1日施行の基礎控除・給与所得控除、法人国税、ユーザー入力の社会保険・地方税、分年インボイス確認、および各税基に1回算入した税理士会計費用をブラウザ内だけで比較します。入力値は保存も送信もしません。</p>
+
+<form id="sole-corp-form" method="dialog" action="#result" aria-labelledby="form-title">
+  <h2 id="form-title" data-ja="条件を入力（すべて年額・円・整数）" data-en="Enter annual figures (whole JPY)">条件を入力（すべて年額・円・整数）</h2>
+  <p class="hint" data-ja="地方税（住民税・事業税・均等割）と社会保険料（国保・年金・協会けんぽ等）は自治体・業種・年齢（40〜64歳介護保険加算／65歳以降の別制度）・扶養で異なるため、自動推定せず手元の見積額を入力します。共通利益は「役員報酬・社保会社負担・比較対象の会計費用を控除する前」の金額を入力してください。" data-en="Local taxes and social insurance vary by municipality, industry, age (long-term care rules for ages 40–64 vs 65+) and dependents; enter your own estimates. Enter baseline profit BEFORE owner salary, employer social insurance, and the compared accounting fee.">地方税（住民税・事業税・均等割）と社会保険料（国保・年金・協会けんぽ等）は自治体・業種・年齢（40〜64歳介護保険加算／65歳以降の別制度）・扶養で異なるため、自動推定せず手元の見積額を入力します。共通利益は「役員報酬・社保会社負担・比較対象の会計費用を控除する前」の金額を入力してください。</p>
+  <button type="button" id="load-sample" class="secondary" data-ja="架空サンプルを入力（年商1,500万・費用控除前利益924万の例）" data-en="Load fictional example (¥15M sales / ¥9.24M profit before fees)">架空サンプルを入力（年商1,500万・費用控除前利益924万の例）</button>
+
+  <fieldset>
+    <legend data-ja="共通の事業前提・消費税分年条件" data-en="Business baseline & per-year consumption-tax flags">共通の事業前提・消費税分年条件</legend>
+    <label for="fy-start-date" data-ja="法人事業年度開始日（2026-04-01以後・完全12か月年度のみ対応）" data-en="Corporate fiscal year start date (2026-04-01 or later, full 12 months only)">法人事業年度開始日（2026-04-01以後・完全12か月年度のみ対応）</label>
+    <input id="fy-start-date" type="date" min="2026-04-01" value="2026-04-01" required aria-invalid="false">
+
+    <label for="annual-turnover" data-ja="年間売上高（年商・円・税抜目安）" data-en="Annual turnover (JPY, excl. tax)">年間売上高（年商・円・税抜目安）</label>
+    <input id="annual-turnover" type="number" inputmode="numeric" min="0" max="1000000000" step="1" value="0" required aria-invalid="false">
+
+    <label for="profit-before-pay" data-ja="役員報酬・社保会社負担・比較対象会計費用を控除する前の年間事業利益（円）" data-en="Annual profit BEFORE owner pay, employer social insurance & compared accounting fee (JPY)">役員報酬・社保会社負担・比較対象会計費用を控除する前の年間事業利益（円）</label>
+    <input id="profit-before-pay" type="number" inputmode="numeric" min="0" max="1000000000" step="1" value="0" required aria-invalid="false">
+
+    <label for="invoice-status" data-ja="適格請求書発行事業者（インボイス）登録状況・予定" data-en="Qualified Invoice registration status / plan">適格請求書発行事業者（インボイス）登録状況・予定</label>
+    <select id="invoice-status">
+      <option value="unknown" data-ja="未確認（判定留保）" data-en="Unconfirmed (withhold assessment)">未確認（判定留保）</option>
+      <option value="registered_from_exempt" data-ja="個人：免税事業者からインボイス登録済み" data-en="Sole prop: registered from tax-exempt status">個人：免税事業者からインボイス登録済み</option>
+      <option value="required_for_new_corp" data-ja="新設法人でインボイス登録予定・取引先要件あり" data-en="New corp will register for Invoice (client requirement)">新設法人でインボイス登録予定・取引先要件あり</option>
+      <option value="not_registered" data-ja="インボイス登録なし・登録予定なし" data-en="Not registered and no registration planned">インボイス登録なし・登録予定なし</option>
+    </select>
+
+    <label for="base-2025-status" data-ja="令和7年（2025年）の課税売上高（令和9年分／2027年分の基準期間）" data-en="2025 taxable turnover (base period for 2027)">令和7年（2025年）の課税売上高（令和9年分／2027年分の基準期間）</label>
+    <select id="base-2025-status">
+      <option value="unknown" data-ja="未確認（判定留保）" data-en="Unconfirmed">未確認（判定留保）</option>
+      <option value="lte_10m" data-ja="1,000万円以下" data-en="¥10M or less">1,000万円以下</option>
+      <option value="gt_10m" data-ja="1,000万円超" data-en="Over ¥10M">1,000万円超</option>
+    </select>
+
+    <label for="base-2026-status" data-ja="令和8年（2026年）の課税売上高（令和10年分／2028年分の基準期間）" data-en="2026 taxable turnover (base period for 2028)">令和8年（2026年）の課税売上高（令和10年分／2028年分の基準期間）</label>
+    <select id="base-2026-status">
+      <option value="unknown" data-ja="未確認（判定留保）" data-en="Unconfirmed">未確認（判定留保）</option>
+      <option value="lte_10m" data-ja="1,000万円以下" data-en="¥10M or less">1,000万円以下</option>
+      <option value="gt_10m" data-ja="1,000万円超" data-en="Over ¥10M">1,000万円超</option>
+    </select>
+  </fieldset>
+
+  <div class="quotes" style="margin-top:16px">
+    <fieldset>
+      <legend data-ja="個人事業主を継続" data-en="Stay Sole Proprietor">個人事業主を継続</legend>
+      <label for="blue-deduction" data-ja="青色申告特別控除（令和8年分）" data-en="Blue return deduction (2026)">青色申告特別控除（令和8年分）</label>
+      <select id="blue-deduction">
+        <option value="650000" data-ja="65万円（複式簿記＋e-Tax等）" data-en="¥650,000 (double-entry + e-Tax / eligible e-books)">65万円（複式簿記＋e-Tax等）</option>
+        <option value="550000" data-ja="55万円（複式簿記・紙提出）" data-en="¥550,000 (double-entry, paper filing)">55万円（複式簿記・紙提出）</option>
+        <option value="100000" data-ja="10万円（簡易簿記等）" data-en="¥100,000 (simple bookkeeping)">10万円（簡易簿記等）</option>
+        <option value="0" data-ja="0円（白色申告）" data-en="¥0 (White return)">0円（白色申告）</option>
+      </select>
+
+      <label for="sole-social" data-ja="国民健康保険＋国民年金（年額・所得控除対象）" data-en="National Health Insurance + Pension (annual)">国民健康保険＋国民年金（年額・所得控除対象）</label>
+      <input id="sole-social" type="number" inputmode="numeric" min="0" max="1000000000" step="1" value="0" required aria-invalid="false">
+
+      <label for="sole-local" data-ja="個人住民税＋個人事業税の目安（年額・任意）" data-en="Estimated resident & business tax (annual, optional)">個人住民税＋個人事業税の目安（年額・任意）</label>
+      <input id="sole-local" type="number" inputmode="numeric" min="0" max="1000000000" step="1" value="0" required aria-invalid="false">
+
+      <label for="sole-months" data-ja="個人会計費用の対象月数（1〜12）" data-en="Billed months for sole accounting fee (1–12)">個人会計費用の対象月数（1〜12）</label>
+      <input id="sole-months" type="number" inputmode="numeric" min="1" max="12" step="1" value="12" required aria-invalid="false">
+
+      <label for="sole-fee" data-ja="個人継続時の税理士・記帳年間総額（税抜等同一基準・必要経費算入）" data-en="Annual accounting/tax fee as sole prop (excl. tax, deductible)">個人継続時の税理士・記帳年間総額（税抜等同一基準・必要経費算入）</label>
+      <input id="sole-fee" type="number" inputmode="numeric" min="0" max="1000000000" step="1" value="0" required aria-invalid="false">
+    </fieldset>
+
+    <fieldset>
+      <legend data-ja="法人成り（中小法人・完全12か月事業年度）" data-en="Incorporate (SME, full 12-month fiscal year)">法人成り（中小法人・完全12か月事業年度）</legend>
+      <label for="officer-salary" data-ja="役員報酬（年額・定期同額給与想定）" data-en="Annual officer salary (fixed monthly)">役員報酬（年額・定期同額給与想定）</label>
+      <input id="officer-salary" type="number" inputmode="numeric" min="0" max="1000000000" step="1" value="0" required aria-invalid="false">
+
+      <label for="corp-social-emp" data-ja="社会保険料・本人負担（年額・役員所得控除）" data-en="Social insurance — employee share (annual)">社会保険料・本人負担（年額・役員所得控除）</label>
+      <input id="corp-social-emp" type="number" inputmode="numeric" min="0" max="1000000000" step="1" value="0" required aria-invalid="false">
+
+      <label for="corp-social-comp" data-ja="社会保険料・会社負担（年額・法人損金算入）" data-en="Social insurance — employer share (corp expense)">社会保険料・会社負担（年額・法人損金算入）</label>
+      <input id="corp-social-comp" type="number" inputmode="numeric" min="0" max="1000000000" step="1" value="0" required aria-invalid="false">
+
+      <label for="corp-local" data-ja="役員住民税＋法人住民税（均等割含む）＋法人事業税目安" data-en="Estimated officer & corporate local taxes (annual)">役員住民税＋法人住民税（均等割含む）＋法人事業税目安</label>
+      <input id="corp-local" type="number" inputmode="numeric" min="0" max="1000000000" step="1" value="0" required aria-invalid="false">
+
+      <label for="corp-months" data-ja="法人会計費用の対象月数（1〜12）" data-en="Billed months for corp accounting fee (1–12)">法人会計費用の対象月数（1〜12）</label>
+      <input id="corp-months" type="number" inputmode="numeric" min="1" max="12" step="1" value="12" required aria-invalid="false">
+
+      <label for="corp-fee" data-ja="法人化後の税理士・記帳年間総額（税抜等同一基準・法人損金算入）" data-en="Annual accounting/tax fee as corp (excl. tax, deductible)">法人化後の税理士・記帳年間総額（税抜等同一基準・法人損金算入）</label>
+      <input id="corp-fee" type="number" inputmode="numeric" min="0" max="1000000000" step="1" value="0" required aria-invalid="false">
+    </fieldset>
+  </div>
+
+  <div class="scope">
+    <input id="same-scope" name="same-scope" type="checkbox">
+    <label for="same-scope" data-ja="個人・法人の会計費用入力について、同じ対象月数・年度・税抜基準・記帳範囲・消費税申告有無であることを確認しました。" data-en="I confirm both accounting fee entries cover the same billed months, fiscal year, tax basis, bookkeeping and VAT filing scope.">個人・法人の会計費用入力について、同じ対象月数・年度・税抜基準・記帳範囲・消費税申告有無であることを確認しました。</label>
+  </div>
+
+  <button type="submit" data-ja="3軸で比較計算する" data-en="Run 3-axis comparison">3軸で比較計算する</button>
+  <button type="reset" class="secondary" data-ja="入力を消す" data-en="Clear inputs">入力を消す</button>
+  <p id="js-load-warning" class="hint" role="alert">スクリプト読込待機中／未読込です。計算ボタンが反応しない場合はページを再読込するか、オフライン表計算用 <a href="sole-vs-corp-checklist.csv" download>sole-vs-corp-checklist.csv</a> をご利用ください。 / Calculator script is loading or failed to load; reload or use sole-vs-corp-checklist.csv.</p>
+  <output id="result" role="status" aria-live="polite"></output>
+  <noscript><p>計算にはJavaScriptが必要です。オフライン表計算で比較する場合は <a href="sole-vs-corp-checklist.csv" download>sole-vs-corp-checklist.csv</a> をご利用ください。 / Enable JavaScript to calculate, or download sole-vs-corp-checklist.csv for offline spreadsheet comparison.</p></noscript>
+</form>
+
+<section>
+  <h2 data-ja="計算前提・未実装範囲と一次法令リンク（2026年12月確認）" data-en="Assumptions, exclusions & primary NTA links (verified Dec 2026)">計算前提・未実装範囲と一次法令リンク（2026年12月確認）</h2>
+  <ul>
+    <li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1199.htm" target="_blank" rel="noopener noreferrer">国税庁 No.1199 基礎控除</a><span data-ja="（令和8年12月1日施行・令和8・9年分）：合計所得489万円以下104万円／655万円以下67万円／2,350万円以下62万円／以後段階逓減。" data-en=" (effective Dec 1, 2026 for 2026–2027): ¥1.04M up to ¥4.89M income, ¥670k to ¥6.55M, ¥620k to ¥23.5M, phasing out above.">（令和8年12月1日施行・令和8・9年分）：合計所得489万円以下104万円／655万円以下67万円／2,350万円以下62万円／以後段階逓減。</span></li>
+    <li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1410.htm" target="_blank" rel="noopener noreferrer">国税庁 No.1410 給与所得控除</a><span data-ja="（令和8年12月1日施行）：220万円未満は注2の調整表を反映。220万円以上660万円未満は法定の所得税法別表第五ではなく速算式概算のため数千円単位の差が生じます。" data-en=" (effective Dec 1, 2026): Note 2 table implemented under ¥2.2M; ¥2.2M to under ¥6.6M uses formula approximation instead of statutory Annex Table 5.">（令和8年12月1日施行）：220万円未満は注2の調整表を反映。220万円以上660万円未満は法定の所得税法別表第五ではなく速算式概算のため数千円単位の差が生じます。</span></li>
+    <li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm" target="_blank" rel="noopener noreferrer">国税庁 No.2260 所得税の税率</a> · <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2072.htm" target="_blank" rel="noopener noreferrer">No.2072 青色申告特別控除</a><span data-ja="：累進5〜45%＋基準所得税額の2.1%（100円未満切捨て）。令和8年分青色65万円（令和9年分からは要件・75万円枠等の見直しあり）。" data-en=": 5–45% brackets + 2.1% of base income tax (100-yen floored); 2026 blue deduction up to ¥650k.">：累進5〜45%＋基準所得税額の2.1%（100円未満切捨て）。令和8年分青色65万円（令和9年分からは要件・75万円枠等の見直しあり）。</span></li>
+    <li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5759.htm" target="_blank" rel="noopener noreferrer">国税庁 No.5759 法人税の税率</a><span data-ja="：令和8年4月1日以後開始の完全12か月事業年度（適格中小法人・年所得10億円以下）で年800万円以下15%・超23.2%、地方法人税10.3%（千円切捨て基準法人税額ベース）、防衛特別法人税（500万円超の4%）、各納付額100円未満切捨て。短期事業年度の月割・各種税額控除・消費税納付・設立登記実費は未実装です。" data-en=": Full 12-month FY starting >= 2026-04-01 (eligible SME <= ¥1B income): 15%/23.2%, 10.3% local corp tax, 4% defense surtax above ¥5M base, 100-yen floored. Short FY proration, tax credits, VAT payable and incorporation disbursements are excluded.">：令和8年4月1日以後開始の完全12か月事業年度（適格中小法人・年所得10億円以下）で年800万円以下15%・超23.2%、地方法人税10.3%（千円切捨て基準法人税額ベース）、防衛特別法人税（500万円超の4%）、各納付額100円未満切捨て。短期事業年度の月割・各種税額控除・消費税納付・設立登記実費は未実装です。</span></li>
+    <li><a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/invoice-review/index.htm" target="_blank" rel="noopener noreferrer">国税庁 令和8年度税制改正特集（3割特例等）</a> · <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6501.htm" target="_blank" rel="noopener noreferrer">No.6501</a> · <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6531.htm" target="_blank" rel="noopener noreferrer">No.6531</a><span data-ja="：本ツールは入力仮定に基づく機械試算であり、個別の税額確定・節税保証・法人成り可否の助言ではありません。個別の税務判断・電子申告は正式受任する税理士（YUIUNI提携：辻 尚之税理士事務所 第43865号）へご確認ください。" data-en=": Mechanical estimate only, not formal tax advice or guaranteed savings. Individual tax decisions and filings require an engaged licensed Japanese tax accountant (zeirishi).">：本ツールは入力仮定に基づく機械試算であり、個別の税額確定・節税保証・法人成り可否の助言ではありません。個別の税務判断・電子申告は正式受任する税理士（YUIUNI提携：辻 尚之税理士事務所 第43865号）へご確認ください。</span></li>
+  </ul>
+</section>
+
+<footer>
+  <p data-ja="YUIUNI（運営：株式会社AIRAX）が提供する無料ローカルツールです。独立した第三者ランキングではありません。" data-en="Free local tool by YUIUNI (operated by AIRAX Inc.). Disclosed commercial tool, not an independent ranking.">YUIUNI（運営：株式会社AIRAX）が提供する無料ローカルツールです。独立した第三者ランキングではありません。</p>
+  <a id="pricing-link" href="https://yuiuni.co.jp/ja/pricing/?utm_source=github&utm_medium=tool&utm_campaign=sole-vs-corp" target="_blank" rel="noopener noreferrer" data-ja="YUIUNIの公式料金表" data-en="YUIUNI official pricing">YUIUNIの公式料金表</a> ·
+  <a href="https://yuiuni.co.jp/ja/tools/zeirishi-fee-comparison/?utm_source=github&utm_medium=tool&utm_campaign=sole-vs-corp" target="_blank" rel="noopener noreferrer" data-ja="税理士費用比較シミュレーター" data-en="Tax-accountant fee simulator">税理士費用比較シミュレーター</a> ·
+  <a href="https://yuiuni.co.jp/ja/insights/sole-proprietor-invoice-30-percent-special-rule-2027-2028/?utm_source=github&utm_medium=tool&utm_campaign=sole-vs-corp" target="_blank" rel="noopener noreferrer" data-ja="個人限定インボイス3割特例ガイド" data-en="2027–2028 30% Invoice Rule Guide">個人限定インボイス3割特例ガイド</a> ·
+  <a href="https://yuiuni.co.jp/ja/insights/incorporation-year-sole-proprietor-final-return/?utm_source=github&utm_medium=tool&utm_campaign=sole-vs-corp" target="_blank" rel="noopener noreferrer" data-ja="法人成り年の個人確定申告ガイド" data-en="Incorporation-year final return guide">法人成り年の個人確定申告ガイド</a> ·
+  <a href="privacy.html" data-ja="プライバシー" data-en="Privacy">プライバシー</a>
+</footer>
+</main></body></html>
