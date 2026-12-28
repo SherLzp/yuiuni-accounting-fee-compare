@@ -7,7 +7,7 @@ Free local calculators for comparing accounting quotes and estimating 2026 sole-
 - Figures are neither stored nor sent. External links do not contain input amounts.
 - Made by YUIUNI (operated by 株式会社 AIRAX). Commercial relationship is disclosed; this is not an independent market ranking or formal tax advice.
 
-## Two included local tools (different scope & limits)
+## Three included local tools (different scope & limits)
 
 1. **Annual Accounting Fee Compare — [`index.html`](https://sherlzp.github.io/yuiuni-accounting-fee-compare/) + `quote-comparison-template.csv`**
    - Pure arithmetic quote comparator (`monthly × billed months + closing + necessary extras`). **Not a tax calculator.**
@@ -17,14 +17,17 @@ Free local calculators for comparing accounting quotes and estimating 2026 sole-
    - Mechanical national-tax estimate for a full 12-month fiscal year starting on or after 2026-04-01 (eligible SME, no tax credits or interim payments), using NTA primary tables verified Dec 2026 ([No.1199](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1199.htm), [No.1410](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1410.htm) with Note 2 table and quick-formula approximation for ¥2.2M to under ¥6.6M, [No.2260](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm), [No.2072](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2072.htm), [No.5759](https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5759.htm), [No.6501](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6501.htm), [No.6531](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6531.htm), [Reiwa 8 Invoice revisions](https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/invoice-review/index.htm)).
    - Local taxes (resident/business/per-capita taxes) and social insurance (National Health Insurance / Employees' Health Insurance & Pension) are user-entered rather than auto-guessed. Compared accounting fees enter each option's tax base once; fee and combined differences stay hidden unless billed months match and same-scope confirmation is checked.
    - Excludes short-FY proration, tax credits, consumption-tax cash payable, incorporation disbursements and capital expenditure. Individual tax decisions and filings require an engaged licensed tax accountant (zeirishi).
+3. **2026 Deficit Corp 10-Year Blue-Return Loss Carryforward & Quote Tool — [`deficit-loss.html`](https://sherlzp.github.io/yuiuni-accounting-fee-compare/deficit-loss.html) + `deficit-loss-checklist.csv`**
+   - Consecutive full 12-month fiscal year FIFO loss carryforward simulator starting on or after 2026-04-01 (annual taxable income <= ¥1B), verified Dec 28, 2026 against primary government rules: [NTA No.5762](https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5762.htm) (10-year FIFO carryforward for FYs >= 2018-04-01 / 9 years prior; SME 100% vs non-SME 50% cap; continuous filing; specific-control restriction for prior-year losses), [NTA No.5763](https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5763.htm) (SME carryback requiring continuous prior blue returns, timely loss-year return & simultaneous claim; non-SME suspended for FYs ending through 2028-03-31), [NTA No.5100](https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5100.htm) (new-company blue return due the day before the earlier of the 3-month elapsed date and FY1 end), [NTA No.5930](https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5930.htm) (7-year ordinary / 10-year blue-loss & white disaster-loss retention from day after filing deadline, plus R8.4.1+ 7-year related-party docs), [NTA No.5759](https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5759.htm) & [MOF corporate tax guidance](https://www.mof.go.jp/tax_policy/summary/corporation/c01.htm) (15% SME measure through 2027-03-31 starts, statutory 19% from 2027-04-01 unless extended, 19% excluded SME, 23.2% over ¥8M & non-SME), Local Corporate Tax Act (10.3%), [NTA Defense Special Corporate Tax leaflet](https://www.nta.go.jp/publication/pamph/pdf/0025004-109_1.pdf) (4% over ¥5M base), [NTA Guideline](https://www.nta.go.jp/law/jimu-unei/hojin/000703-3/01.htm) (updated Jun 30, 2026, revoking blue approval from the 2nd consecutive late/unfiled FY onward), and [MIC corporate inhabitant tax](https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/150790_08.html) / [Tokyo Metropolitan Tax Bureau](https://www.tax.metro.tokyo.lg.jp/kazei/work/houjinji).
+   - Separates active deficit companies (published bands excl. tax, applicable VAT filing included) from dormant zero-operations filings (¥40,000 excl. tax, ¥0 turnover required, separate pre-confirmed VAT handling), guards quote differences behind matching billed months + same-scope confirmation, and keeps per-capita local tax user-entered.
 
 ## Run locally & test
 
-Serve this directory using a local HTTP server and open `index.html` or `sole-vs-corp.html`. No build or dependencies.
+Serve this directory using a local HTTP server and open `index.html`, `sole-vs-corp.html` or `deficit-loss.html`. No build or dependencies.
 
 ```sh
 python3 -m http.server 8190 --bind 127.0.0.1
-node --test compare.test.mjs sole-vs-corp.test.mjs
+node --test compare.test.mjs sole-vs-corp.test.mjs deficit-loss.test.mjs
 ```
 
 ## Load as an unpacked Chrome extension
@@ -41,6 +44,7 @@ For current published fees and service boundaries, visit [YUIUNI pricing](https:
 
 - [YUIUNI 税理士費用の年間総額比較・節税体制シミュレーター](https://yuiuni.co.jp/ja/tools/zeirishi-fee-comparison/)
 - [YUIUNI 丸投げ引継ぎ・初年度節税チェックExcelキット](https://yuiuni.co.jp/ja/tools/zeirishi-handover-kit/)
+- [赤字法人の単独決算・繰越欠損金引継ぎガイド（年商2,000万以下15万円・税抜）](https://yuiuni.co.jp/ja/insights/fee-closing15-deficits-red-ink-closing/)
 - [新設法人1期目の税理士選び：月次 vs 単独決算と初年度節税・届出7選](https://yuiuni.co.jp/ja/insights/new-company-first-year-tax-saving-and-fee-guide/)
 - [freee・マネーフォワード・弥生の入力停滞からの丸投げ移行ガイド](https://yuiuni.co.jp/ja/insights/cloud-accounting-stalled-marunage-tax-saving/)
 - [税理士紹介サイトと料金公開事務所への直接依頼の違い・見積り比較5軸](https://yuiuni.co.jp/ja/insights/tax-referral-site-vs-direct-fixed-fee-comparison/)

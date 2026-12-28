@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>赤字法人・青色欠損金10年繰越の節税額 vs 単独決算費用 比較ツール（2026年法令版） | YUIUNI</title>
+<meta name="description" content="令和8年（2026年）一次法令（国税庁No.5762・No.5763・No.5930・No.5759・財務省法人税率・防衛特別法人税4%・令和8年6月30日改正事務運営指針）に基づき、青色欠損金10年繰越で守れる国税軽減額、2期連続期限後リスク、均等割、単独決算vs顧問見積りを登録不要・ローカル完結で検算する無料ツール。">
+<link rel="stylesheet" href="style.css">
+<style>
+body{min-width:0}
+.subnav{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;margin-top:12px}
+.hint{font-size:14px;color:#4a5568;margin-top:4px}
+fieldset+fieldset{margin-top:16px}
+.quotes fieldset+fieldset{margin-top:0}
+select{width:100%}
+header select{width:auto}
+</style>
+<script type="module" src="deficit-loss-app.mjs"></script>
+</head>
+<body><main>
+<header>
+  <a href="https://yuiuni.co.jp/ja/" target="_blank" rel="noopener noreferrer">YUIUNI</a>
+  <label for="language">Language</label>
+  <select id="language" name="language"><option value="ja">日本語</option><option value="en">English</option></select>
+</header>
+<nav class="subnav" aria-label="Tool navigation">
+  <a href="index.html" data-ja="← 見積り総額比較ツールへ" data-en="← Back to Annual Fee Compare">← 見積り総額比較ツールへ</a>
+  <a href="sole-vs-corp.html" data-ja="法人成り3軸比較ツール（2026年版）" data-en="Sole vs Corp 3-Axis Tool (2026)">法人成り3軸比較ツール（2026年版）</a>
+  <a href="deficit-loss-checklist.csv" download data-ja="赤字決算・繰越チェック表CSVをダウンロード" data-en="Download Deficit & Loss Carryforward CSV">赤字決算・繰越チェック表CSVをダウンロード</a>
+</nav>
+
+<p class="eyebrow">FREE · LOCAL · 2026 STATUTORY TABLES · NO SIGN-UP</p>
+<h1 data-ja="赤字法人の青色欠損金10年繰越と、単独決算の費用対効果を検算する。" data-en="Verify 10-year blue-return loss carryforward savings vs standalone closing fees.">赤字法人の青色欠損金10年繰越と、単独決算の費用対効果を検算する。</h1>
+<p data-ja="令和8年（2026年）4月1日以後開始する連続した完全12か月事業年度（年所得10億円以下）を対象に、青色欠損金10年繰越（No.5762）、繰戻し還付判定（No.5763）、10年保存（No.5930）、現行法令の法人税率（中小15%特例は2027-03-31開始まで・以後本則19%、適用除外事業者19%、非中小23.2%）、地方法人税10.3%、防衛特別法人税4%、2期連続期限後取消指針、および同条件の見積り比較をブラウザ内だけで検算します。入力値は保存も送信もしません。" data-en="Local browser-only 2026 simulator for consecutive full 12-month fiscal years starting >= 2026-04-01 (annual income <= ¥1B): NTA No.5762 10-year FIFO carryforward, No.5763 carryback check, No.5930 retention, current statutory corporate rates (15% SME measure through 2027-03-31 starts, 19% default from 2027-04-01, 19% excluded SME, 23.2% non-SME), 10.3% local corporate tax, 4% defense surtax, 2-consecutive-late guideline, and same-scope quote comparison. Zero storage or transmission.">令和8年（2026年）4月1日以後開始する連続した完全12か月事業年度（年所得10億円以下）を対象に、青色欠損金10年繰越（No.5762）、繰戻し還付判定（No.5763）、10年保存（No.5930）、現行法令の法人税率（中小15%特例は2027-03-31開始まで・以後本則19%、適用除外事業者19%、非中小23.2%）、地方法人税10.3%、防衛特別法人税4%、2期連続期限後取消指針、および同条件の見積り比較をブラウザ内だけで検算します。入力値は保存も送信もしません。</p>
+
+<form id="deficit-form" method="dialog" action="#result" aria-labelledby="form-title">
+  <h2 id="form-title" data-ja="条件と5期間の所得見込みを入力（円・整数）" data-en="Enter parameters & 5-year income projections (whole JPY)">条件と5期間の所得見込みを入力（円・整数）</h2>
+  <p class="hint" data-ja="赤字の期はマイナス（例：-4500000）で入力してください。各期の所得見込みは通常経費・会計費用控除後の税務所得ベースとし、見積り入力額を二重控除しません。地方税の法人税割・法人事業税は自治体差があるため自動推計せず、赤字でも毎年かかる均等割のみ手元の目安額を入力します。" data-en="Enter deficit years as negative integers (e.g. -4500000). Treat each year's figure as taxable income/loss AFTER ordinary expenses and accounting fees (no double deduction). Local income-based taxes are not auto-guessed; enter your local per-capita tax estimate separately.">赤字の期はマイナス（例：-4500000）で入力してください。各期の所得見込みは通常経費・会計費用控除後の税務所得ベースとし、見積り入力額を二重控除しません。地方税の法人税割・法人事業税は自治体差があるため自動推計せず、赤字でも毎年かかる均等割のみ手元の目安額を入力します。</p>
+  <button type="button" id="load-sample" class="secondary" data-ja="架空サンプルを入力（1期目-450万赤字→2〜5期黒字化・均等割7万の例）" data-en="Load fictional example (FY1 -¥4.5M deficit -> FY2–5 profit, ¥70k per-capita)">架空サンプルを入力（1期目-450万赤字→2〜5期黒字化・均等割7万の例）</button>
+
+  <fieldset>
+    <legend data-ja="法人区分・税率前提・青色要件・取消リスク確認" data-en="Corporation status, tax-rate rule, blue-return rules & revocation risk">法人区分・税率前提・青色要件・取消リスク確認</legend>
+    <label for="fy-start-date" data-ja="第1期（試算開始年度）の開始日（2026-04-01以後・完全12か月年度のみ）" data-en="FY1 start date (2026-04-01 or later, full 12-month fiscal years only)">第1期（試算開始年度）の開始日（2026-04-01以後・完全12か月年度のみ）</label>
+    <input id="fy-start-date" type="date" min="2026-04-01" value="2026-04-01" required aria-invalid="false">
+
+    <label for="corp-type" data-ja="法人区分（控除上限：No.5762／法人税率：No.5759・年所得10億円以下）" data-en="Corporation classification (loss cap: No.5762 / corp rate: No.5759, income <= ¥1B)">法人区分（控除上限：No.5762／法人税率：No.5759・年所得10億円以下）</label>
+    <select id="corp-type">
+      <option value="sme_general" data-ja="適格中小法人・適用除外事業者以外（控除上限100%・800万以下15%特例対象）" data-en="Eligible SME (non-excluded business: 100% loss cap, eligible for 15% <= ¥8M measure)">適格中小法人・適用除外事業者以外（控除上限100%・800万以下15%特例対象）</option>
+      <option value="sme_excluded_business" data-ja="適用除外事業者の中小法人（前3年平均所得15億円超：控除上限100%・800万以下19%）" data-en="SME classified as excluded business (prior 3-yr avg income > ¥1.5B: 100% cap, 19% <= ¥8M)">適用除外事業者の中小法人（前3年平均所得15億円超：控除上限100%・800万以下19%）</option>
+      <option value="non_sme_50pct" data-ja="中小法人等以外の普通法人（控除上限50%・一律23.2% ※新設法人等の特例除く）" data-en="Non-SME general corporation (50% cap, flat 23.2%, excl. statutory exceptions)">中小法人等以外の普通法人（控除上限50%・一律23.2% ※新設法人等の特例除く）</option>
+    </select>
+
+    <label for="sme-rate-policy" data-ja="2027-04-01以後開始年度の中小800万以下税率（財務省・No.5759）" data-en="SME <= ¥8M rate for FYs starting >= 2027-04-01 (MOF / No.5759)">2027-04-01以後開始年度の中小800万以下税率（財務省・No.5759）</label>
+    <select id="sme-rate-policy">
+      <option value="statutory_19_from_20270401" data-ja="現行公布法令どおり（2027-03-31以前開始15%／2027-04-01以後開始は本則19%）" data-en="Current published law (15% through 2027-03-31 starts; statutory 19% from 2027-04-01)">現行公布法令どおり（2027-03-31以前開始15%／2027-04-01以後開始は本則19%）</option>
+      <option value="hypothetical_frozen_15" data-ja="参考仮定：15%軽減特例が2027-04-01以後も延長されたと仮定（未確定）" data-en="Hypothetical assumption: 15% special measure extended past 2027-03-31 (not enacted)">参考仮定：15%軽減特例が2027-04-01以後も延長されたと仮定（未確定）</option>
+    </select>
+
+    <label for="company-status" data-ja="事業実態の区分（YUIUNI料金区分参照用）" data-en="Operating status (for YUIUNI band reference)">事業実態の区分（YUIUNI料金区分参照用）</label>
+    <select id="company-status">
+      <option value="active_deficit" data-ja="売上・経費取引のある赤字・創業法人" data-en="Active deficit / startup corporation (with revenue or expense transactions)">売上・経費取引のある赤字・創業法人</option>
+      <option value="dormant_zero_ops" data-ja="事業取引ゼロ・売上0円・維持費のみの完全休業法人" data-en="Dormant company (zero operating transactions, ¥0 turnover, maintenance only)">事業取引ゼロ・売上0円・維持費のみの完全休業法人</option>
+    </select>
+
+    <label for="annual-turnover" data-ja="当期の年間売上高（年商・円・税抜目安／完全休業法人は0）" data-en="Current annual turnover (JPY excl. tax; must be 0 for dormant status)">当期の年間売上高（年商・円・税抜目安／完全休業法人は0）</label>
+    <input id="annual-turnover" type="number" inputmode="numeric" min="0" max="1000000000" step="1" value="0" required aria-invalid="false">
+
+    <label for="blue-approved" data-ja="赤字発生期に青色申告承認済み・青色申告書を提出するか" data-en="Blue return approved and filed in the loss year?">赤字発生期に青色申告承認済み・青色申告書を提出するか</label>
+    <select id="blue-approved">
+      <option value="yes" data-ja="はい（青色申告書を提出）" data-en="Yes (blue return filed)">はい（青色申告書を提出）</option>
+      <option value="no" data-ja="いいえ（白色申告・承認未取得）" data-en="No (white return / not approved)">いいえ（白色申告・承認未取得）</option>
+    </select>
+
+    <label for="continuous-filing" data-ja="翌期以降も毎期連続して確定申告書を提出するか（No.5762）" data-en="Continuous annual tax return filing every subsequent year? (No.5762)">翌期以降も毎期連続して確定申告書を提出するか（No.5762）</label>
+    <select id="continuous-filing">
+      <option value="yes" data-ja="はい（連続して提出）" data-en="Yes (filed continuously)">はい（連続して提出）</option>
+      <option value="no" data-ja="いいえ（無申告の期あり）" data-en="No (filing gap / unfiled year)">いいえ（無申告の期あり）</option>
+    </select>
+
+    <label for="books-10yr" data-ja="欠損発生年度の帳簿書類を申告期限翌日から10年間保存するか（No.5930）" data-en="Retain statutory books & vouchers for 10 years from day after filing deadline? (No.5930)">欠損発生年度の帳簿書類を申告期限翌日から10年間保存するか（No.5930）</label>
+    <select id="books-10yr">
+      <option value="yes" data-ja="はい（10年間保存する）" data-en="Yes (10-year retention)">はい（10年間保存する）</option>
+      <option value="no" data-ja="いいえ／未整備" data-en="No / not maintained">いいえ／未整備</option>
+    </select>
+
+    <label for="late-filings" data-ja="第1期からの期限後申告の連続期数（国税庁事務運営指針 記4）" data-en="Consecutive late-filed fiscal years starting from FY1 (NTA Guideline §4)">第1期からの期限後申告の連続期数（国税庁事務運営指針 記4）</label>
+    <select id="late-filings">
+      <option value="0" data-ja="0期（期限内申告）" data-en="0 (filed on time)">0期（期限内申告）</option>
+      <option value="1" data-ja="1期のみ期限後（第1期遅延：繰戻し不可・次期遅延で取消リスク）" data-en="1 late FY (FY1 late: carryback ineligible; revocation if FY2 also late)">1期のみ期限後（第1期遅延：繰戻し不可・次期遅延で取消リスク）</option>
+      <option value="2" data-ja="第1・2期連続で期限後・無申告（連続2期目の第2期以後青色取消）" data-en="FY1 & FY2 consecutive late/unfiled (blue revoked from 2nd consecutive late FY onward)">第1・2期連続で期限後・無申告（連続2期目の第2期以後青色取消）</option>
+    </select>
+
+    <label for="control-change-year" data-ja="欠損等法人の特定支配関係制限の適用事業年度（No.5762：該当年度前の欠損金のみ制限）" data-en="Applicable FY for specific-control anti-abuse restriction (No.5762: disallows prior-year losses only)">欠損等法人の特定支配関係制限の適用事業年度（No.5762：該当年度前の欠損金のみ制限）</label>
+    <select id="control-change-year">
+      <option value="none" data-ja="該当しない" data-en="Not applicable">該当しない</option>
+      <option value="2" data-ja="第2期が適用事業年度（第1期以前の欠損金を制限・第2期以後の新規欠損は別扱い）" data-en="FY2 is applicable year (forfeits losses before FY2; new FY2+ losses handled separately)">第2期が適用事業年度（第1期以前の欠損金を制限・第2期以後の新規欠損は別扱い）</option>
+      <option value="3" data-ja="第3期が適用事業年度（第2期以前の欠損金を制限・第3期以後の新規欠損は別扱い）" data-en="FY3 is applicable year (forfeits losses before FY3; new FY3+ losses handled separately)">第3期が適用事業年度（第2期以前の欠損金を制限・第3期以後の新規欠損は別扱い）</option>
+    </select>
+
+    <label for="prior-blue-status" data-ja="前期の法人税納付・連続青色状況（No.5763 繰戻し還付確認）" data-en="Prior-FY corporate tax paid & continuous blue-return status (No.5763 carryback check)">前期の法人税納付・連続青色状況（No.5763 繰戻し還付確認）</label>
+    <select id="prior-blue-status">
+      <option value="no_prior_tax" data-ja="新設1期目または前期も赤字（法人税納付なし）" data-en="FY1 startup or prior deficit (no prior corporate tax paid)">新設1期目または前期も赤字（法人税納付なし）</option>
+      <option value="paid_tax_blue_continuous" data-ja="前期黒字・法人税納付あり（前期から連続して青色申告書を提出）" data-en="Prior FY tax paid with continuous blue return from prior FY">前期黒字・法人税納付あり（前期から連続して青色申告書を提出）</option>
+      <option value="paid_tax_unverified_blue" data-ja="前期黒字・法人税納付あり（前期からの連続青色提出は未確認）" data-en="Prior FY tax paid (continuous blue return from prior FY unverified)">前期黒字・法人税納付あり（前期からの連続青色提出は未確認）</option>
+    </select>
+  </fieldset>
+
+  <div class="quotes" style="margin-top:16px">
+    <fieldset>
+      <legend data-ja="5期間の繰越控除前 課税所得・欠損見込み（赤字はマイナス）" data-en="5-Year Pre-Loss Taxable Income / Deficit (negative for loss)">5期間の繰越控除前 課税所得・欠損見込み（赤字はマイナス）</legend>
+      <label for="fy1-income" data-ja="第1期（赤字期など・円）" data-en="FY1 pre-loss income / deficit (JPY)">第1期（赤字期など・円）</label>
+      <input id="fy1-income" type="number" inputmode="numeric" min="-1000000000" max="1000000000" step="1" value="0" required aria-invalid="false">
+
+      <label for="fy2-income" data-ja="第2期（円）" data-en="FY2 pre-loss income / deficit (JPY)">第2期（円）</label>
+      <input id="fy2-income" type="number" inputmode="numeric" min="-1000000000" max="1000000000" step="1" value="0" required aria-invalid="false">
+
+      <label for="fy3-income" data-ja="第3期（円）" data-en="FY3 pre-loss income / deficit (JPY)">第3期（円）</label>
+      <input id="fy3-income" type="number" inputmode="numeric" min="-1000000000" max="1000000000" step="1" value="0" required aria-invalid="false">
+
+      <label for="fy4-income" data-ja="第4期（円）" data-en="FY4 pre-loss income / deficit (JPY)">第4期（円）</label>
+      <input id="fy4-income" type="number" inputmode="numeric" min="-1000000000" max="1000000000" step="1" value="0" required aria-invalid="false">
+
+      <label for="fy5-income" data-ja="第5期（円）" data-en="FY5 pre-loss income / deficit (JPY)">第5期（円）</label>
+      <input id="fy5-income" type="number" inputmode="numeric" min="-1000000000" max="1000000000" step="1" value="0" required aria-invalid="false">
+
+      <label for="per-capita-tax" data-ja="法人住民税 均等割の年額目安（赤字でも毎年発生・標準例70,000円）" data-en="Annual corporate per-capita local tax estimate (payable even in deficit; standard ¥70,000)">法人住民税 均等割の年額目安（赤字でも毎年発生・標準例70,000円）</label>
+      <input id="per-capita-tax" type="number" inputmode="numeric" min="0" max="10000000" step="1" value="0" required aria-invalid="false">
+    </fieldset>
+
+    <fieldset>
+      <legend data-ja="初年度の会計・決算見積り比較（税抜等同一基準）" data-en="Year-1 Accounting / Closing Quote Comparison (Excl. Tax)">初年度の会計・決算見積り比較（税抜等同一基準）</legend>
+      <label for="quote-a-months" data-ja="見積りAの対象月数（1〜12）" data-en="Quote A billed months (1–12)">見積りAの対象月数（1〜12）</label>
+      <input id="quote-a-months" type="number" inputmode="numeric" min="1" max="12" step="1" value="12" required aria-invalid="false">
+
+      <label for="quote-a-fee" data-ja="見積りAの年額（例：単独決算・申告 税抜円）" data-en="Quote A annual total (e.g. standalone closing, JPY excl. tax)">見積りAの年額（例：単独決算・申告 税抜円）</label>
+      <input id="quote-a-fee" type="number" inputmode="numeric" min="0" max="1000000000" step="1" value="0" required aria-invalid="false">
+
+      <label for="quote-b-months" data-ja="見積りBの対象月数（1〜12）" data-en="Quote B billed months (1–12)">見積りBの対象月数（1〜12）</label>
+      <input id="quote-b-months" type="number" inputmode="numeric" min="1" max="12" step="1" value="12" required aria-invalid="false">
+
+      <label for="quote-b-fee" data-ja="見積りBの年額（例：月額顧問＋決算料 税抜円）" data-en="Quote B annual total (e.g. monthly retainer + closing, JPY excl. tax)">見積りBの年額（例：月額顧問＋決算料 税抜円）</label>
+      <input id="quote-b-fee" type="number" inputmode="numeric" min="0" max="1000000000" step="1" value="0" required aria-invalid="false">
+    </fieldset>
+  </div>
+
+  <div class="scope">
+    <input id="same-scope" name="same-scope" type="checkbox">
+    <label for="same-scope" data-ja="見積りA・Bについて、同じ対象月数・年度・税抜基準・記帳範囲・消費税申告有無であることを確認しました。" data-en="I confirm Quote A and Quote B cover the same billed months, fiscal year, tax basis, bookkeeping and VAT filing scope.">見積りA・Bについて、同じ対象月数・年度・税抜基準・記帳範囲・消費税申告有無であることを確認しました。</label>
+  </div>
+
+  <button type="submit" data-ja="繰越節税額と見積りを検算する" data-en="Run carryforward & quote calculation">繰越節税額と見積りを検算する</button>
+  <button type="reset" class="secondary" data-ja="入力を消す" data-en="Clear inputs">入力を消す</button>
+  <p id="js-load-warning" class="hint" role="alert">スクリプト読込待機中／未読込です。計算ボタンが反応しない場合はページを再読込するか、オフライン表計算用 <a href="deficit-loss-checklist.csv" download>deficit-loss-checklist.csv</a> をご利用ください。 / Calculator script is loading or failed to load; reload or use deficit-loss-checklist.csv.</p>
+  <output id="result" role="status" aria-live="polite"></output>
+  <noscript><p>計算にはJavaScriptが必要です。オフライン表計算で比較する場合は <a href="deficit-loss-checklist.csv" download>deficit-loss-checklist.csv</a> をご利用ください。 / Enable JavaScript to calculate, or download deficit-loss-checklist.csv for offline spreadsheet comparison.</p></noscript>
+</form>
+
+<section>
+  <h2 data-ja="計算前提・未実装範囲と一次法令リンク（2026年12月28日確認）" data-en="Assumptions, exclusions & primary government links (verified Dec 28, 2026)">計算前提・未実装範囲と一次法令リンク（2026年12月28日確認）</h2>
+  <ul>
+    <li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5762.htm" target="_blank" rel="noopener noreferrer">国税庁 No.5762 青色申告書を提出した事業年度の欠損金の繰越控除</a><span data-ja="（令和8年4月1日現在法令等）：平成30年4月1日以後開始年度の青色欠損金は10年間（同日前開始は9年間）FIFO順に繰越。中小法人等100%・非中小法人50%（注3例外あり）。連続申告・法定保存が必須。特定支配関係制限は適用事業年度より前に生じた欠損金のみ制限。" data-en=" (as of Apr 1, 2026): 10-year FIFO carryforward for FYs starting >= Apr 1, 2018 (9 years prior); 100% cap for eligible SMEs / 50% for non-SMEs; requires continuous filing & statutory retention; specific-control rule disallows losses originating before the applicable year.">（令和8年4月1日現在法令等）：平成30年4月1日以後開始年度の青色欠損金は10年間（同日前開始は9年間）FIFO順に繰越。中小法人等100%・非中小法人50%（注3例外あり）。連続申告・法定保存が必須。特定支配関係制限は適用事業年度より前に生じた欠損金のみ制限。</span></li>
+    <li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5763.htm" target="_blank" rel="noopener noreferrer">国税庁 No.5763 欠損金の繰戻しによる還付</a> · <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5100.htm" target="_blank" rel="noopener noreferrer">No.5100 新設法人の届出書類</a><span data-ja="：通常の繰戻し還付は中小企業者等（非中小は令和10年3月31日終了年度まで原則停止）で、前期からの連続青色提出・欠損事業年度の期限内申告・還付請求書の同時提出が必須。新設1期目の青色承認申請は設立後3か月を経過した日と第1期末日のうちいずれか早い日の前日まで（休日等調整あり）。" data-en=": Ordinary carryback applies to eligible SMEs (non-SMEs suspended for FYs ending through Mar 31, 2028) and requires continuous blue returns from the prior FY, timely filing of the loss-year blue return, and simultaneous submission of the refund claim. New-company blue-return approval is due the day before the earlier of the three-month elapsed date from incorporation and the first fiscal-year end (adjusted to the next business day if a holiday).">：通常の繰戻し還付は中小企業者等（非中小は令和10年3月31日終了年度まで原則停止）で、前期からの連続青色提出・欠損事業年度の期限内申告・還付請求書の同時提出が必須。新設1期目の青色承認申請は設立後3か月を経過した日と第1期末日のうちいずれか早い日の前日まで（休日等調整あり）。</span></li>
+    <li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5930.htm" target="_blank" rel="noopener noreferrer">国税庁 No.5930 帳簿書類等の保存期間</a> · <a href="https://www.nta.go.jp/law/jimu-unei/hojin/000703-3/01.htm" target="_blank" rel="noopener noreferrer">事務運営指針（令和8年6月30日改正）</a><span data-ja="：確定申告書の提出期限の翌日から原則7年間保存（青色繰越欠損金または白色災害損失金額の生じた事業年度は10年間［平30.4.1前開始は9年間］）。令和8年4月1日以後開始年度の関連者間取引は特定事項記載書類の7年保存要件あり。2事業年度連続の期限後・無申告は「その連続2期目の事業年度以後」の青色承認取消対象（取消前の青色欠損金自体は連続申告・保存要件を満たせば残存）。" data-en=": Retain books/vouchers from the day after the filing deadline for 7 years ordinarily, or 10 years for blue-loss FYs and qualifying white disaster-loss FYs (9 years pre-Apr 1, 2018), plus 7-year related-party pricing docs for FY >= Apr 1, 2026. Two consecutive late/unfiled FYs revoke blue approval from the 2nd consecutive late FY onward (prior qualifying blue losses can remain deductible if continuous filing and statutory retention continue).">：確定申告書の提出期限の翌日から原則7年間保存（青色繰越欠損金または白色災害損失金額の生じた事業年度は10年間［平30.4.1前開始は9年間］）。令和8年4月1日以後開始年度の関連者間取引は特定事項記載書類の7年保存要件あり。2事業年度連続の期限後・無申告は「その連続2期目の事業年度以後」の青色承認取消対象（取消前の青色欠損金自体は連続申告・保存要件を満たせば残存）。</span></li>
+    <li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5759.htm" target="_blank" rel="noopener noreferrer">国税庁 No.5759 法人税の税率</a> · <a href="https://www.mof.go.jp/tax_policy/summary/corporation/c01.htm" target="_blank" rel="noopener noreferrer">財務省 法人税率の推移</a> · <a href="https://www.nta.go.jp/publication/pamph/pdf/0025004-109_1.pdf" target="_blank" rel="noopener noreferrer">国税庁 防衛特別法人税リーフレット</a> · <a href="https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/150790_08.html" target="_blank" rel="noopener noreferrer">総務省 法人住民税</a> · <a href="https://www.tax.metro.tokyo.lg.jp/kazei/work/houjinji" target="_blank" rel="noopener noreferrer">東京都主税局</a><span data-ja="：法人税（中小15%特例は2027-03-31開始まで／以後本則19%、適用除外事業者19%、年800万超・非中小23.2%）、地方法人税（地方法人税法10.3%）、防衛特別法人税（基準法人税額500万超の4%・2026-04-01以後開始）を機械計算。法人住民税均等割（標準例：資本金等1,000万以下・従業者50人以下で年7万円）は赤字でも発生。本ツールは機械試算であり正式な税務助言・節税保証ではありません。個別の税務判断・電子申告は受任税理士（YUIUNI提携：辻 尚之税理士事務所 第43865号）へご確認ください。" data-en=": Corporate tax (No.5759 & MOF: 15% SME measure through 2027-03-31 starts, statutory 19% thereafter, 19% excluded SME, 23.2% over ¥8M & non-SME), Local Corporate Tax Act (10.3%), and Defense Special Corporate Tax (NTA leaflet 0025004-109_1.pdf: 4% over ¥5M base for FYs starting >= 2026-04-01). Per-capita local inhabitant tax (MIC standard example ¥70,000) applies even in deficit. Mechanical estimate only; individual tax decisions and filings require an engaged licensed Japanese tax accountant (zeirishi).">：法人税（中小15%特例は2027-03-31開始まで／以後本則19%、適用除外事業者19%、年800万超・非中小23.2%）、地方法人税（地方法人税法10.3%）、防衛特別法人税（基準法人税額500万超の4%・2026-04-01以後開始）を機械計算。法人住民税均等割（標準例：資本金等1,000万以下・従業者50人以下で年7万円）は赤字でも発生。本ツールは機械試算であり正式な税務助言・節税保証ではありません。個別の税務判断・電子申告は受任税理士（YUIUNI提携：辻 尚之税理士事務所 第43865号）へご確認ください。</span></li>
+  </ul>
+</section>
+
+<footer>
+  <p data-ja="YUIUNI（運営：株式会社AIRAX）が提供する無料ローカルツールです。独立した第三者ランキングではありません。" data-en="Free local tool by YUIUNI (operated by AIRAX Inc.). Disclosed commercial tool, not an independent ranking.">YUIUNI（運営：株式会社AIRAX）が提供する無料ローカルツールです。独立した第三者ランキングではありません。</p>
+  <a id="pricing-link" href="https://yuiuni.co.jp/ja/pricing/?utm_source=github&utm_medium=tool&utm_campaign=deficit-loss" target="_blank" rel="noopener noreferrer" data-ja="YUIUNIの公式料金表" data-en="YUIUNI official pricing">YUIUNIの公式料金表</a> ·
+  <a href="https://yuiuni.co.jp/ja/insights/fee-closing15-deficits-red-ink-closing/?utm_source=github&utm_medium=tool&utm_campaign=deficit-loss" target="_blank" rel="noopener noreferrer" data-ja="赤字法人の単独決算ガイド" data-en="Deficit corporate closing guide">赤字法人の単独決算ガイド</a> ·
+  <a href="https://yuiuni.co.jp/ja/tools/zeirishi-fee-comparison/?utm_source=github&utm_medium=tool&utm_campaign=deficit-loss" target="_blank" rel="noopener noreferrer" data-ja="税理士費用比較シミュレーター" data-en="Tax-accountant fee simulator">税理士費用比較シミュレーター</a> ·
+  <a href="https://yuiuni.co.jp/ja/tools/zeirishi-handover-kit/?utm_source=github&utm_medium=tool&utm_campaign=deficit-loss" target="_blank" rel="noopener noreferrer" data-ja="丸投げ・初年度節税Excelキット" data-en="Handover & tax-saving Excel kit">丸投げ・初年度節税Excelキット</a> ·
+  <a href="privacy.html" data-ja="プライバシー" data-en="Privacy">プライバシー</a>
+</footer>
+</main></body></html>

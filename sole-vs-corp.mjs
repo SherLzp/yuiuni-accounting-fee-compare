@@ -128,6 +128,9 @@ function assertFiscalYearStartOnOrAfter20260401(fyStartDate) {
   if (fyStartDate < '2026-04-01') {
     throw new RangeError('Only fiscal years starting on or after 2026-04-01 are supported (defense corporate tax scope)');
   }
+  if (m === 2 && d === 29) {
+    throw new RangeError('Feb 29 start dates are excluded for uniform 12-month fiscal year modeling; use a non-leap-day start date');
+  }
 }
 
 export function smeCorporateNationalTax2026(profitRaw, { fiscalYearMonths = 12, fiscalYearStartDate = '2026-04-01' } = {}) {
@@ -138,9 +141,13 @@ export function smeCorporateNationalTax2026(profitRaw, { fiscalYearMonths = 12, 
   if (!Number.isInteger(profitRaw) || profitRaw < -MAX_JPY || profitRaw > MAX_JPY) {
     throw new RangeError('Invalid profitRaw');
   }
+  // Effective-dated statutory rate (NTA No.5759 & MOF c01.htm):
+  // 15% special SME rate applies to FYs starting through 2027-03-31; statutory default is 19% from 2027-04-01.
+  const lowBracketPctInt = fiscalYearStartDate <= '2027-03-31' ? 15 : 19;
   if (profitRaw <= 0) {
     return {
       taxable: 0,
+      lowBracketRate: lowBracketPctInt / 100,
       corporateTaxRaw: 0,
       corporateTax: 0,
       localCorporateTaxBase: 0,
@@ -153,17 +160,18 @@ export function smeCorporateNationalTax2026(profitRaw, { fiscalYearMonths = 12, 
   const taxable = Math.floor(profitRaw / 1000) * 1000;
   const lowPart = Math.min(taxable, 8_000_000);
   const highPart = Math.max(0, taxable - 8_000_000);
-  const corporateTaxRaw = Math.floor(lowPart * 0.15) + Math.floor(highPart * 0.232);
+  const corporateTaxRaw = Math.floor((lowPart * lowBracketPctInt) / 100) + Math.floor((highPart * 232) / 1000);
   const corporateTax = Math.floor(corporateTaxRaw / 100) * 100;
 
   const localCorporateTaxBase = Math.floor(corporateTaxRaw / 1000) * 1000;
-  const localCorporateTax = Math.floor(Math.floor(localCorporateTaxBase * 0.103) / 100) * 100;
+  const localCorporateTax = Math.floor(Math.floor((localCorporateTaxBase * 103) / 1000) / 100) * 100;
 
   const defenseTaxBase = Math.floor(Math.max(0, corporateTaxRaw - 5_000_000) / 1000) * 1000;
-  const defenseCorporateTax = Math.floor(Math.floor(defenseTaxBase * 0.04) / 100) * 100;
+  const defenseCorporateTax = Math.floor(Math.floor((defenseTaxBase * 4) / 100) / 100) * 100;
 
   return {
     taxable,
+    lowBracketRate: lowBracketPctInt / 100,
     corporateTaxRaw,
     corporateTax,
     localCorporateTaxBase,
