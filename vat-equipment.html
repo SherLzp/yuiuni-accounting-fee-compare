@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>設備投資前の消費税比較と資料チェック | YUIUNI</title>
+<meta name="description" content="設備投資を予定する法人向け。簡易課税と原則課税の国税部分を、設備分の控除を分けて比較する無料ツールとCSV。適用や申告額は判定しません。">
+<link rel="canonical" href="https://sherlzp.github.io/yuiuni-accounting-fee-compare/vat-equipment.html">
+<meta property="og:title" content="設備投資前の消費税比較と資料チェック | YUIUNI">
+<meta property="og:description" content="通常分と設備分の控除を分けて、簡易課税と原則課税を同じ期で比較します。">
+<meta property="og:image" content="https://sherlzp.github.io/yuiuni-accounting-fee-compare/diagrams/vat-equipment-compare.webp">
+<link rel="stylesheet" href="vat-equipment.css">
+<script type="module" src="vat-equipment-app.mjs"></script>
+</head>
+<body><main>
+<header>
+  <span class="eyebrow">YUIUNI / 法人の決算準備</span>
+  <h1>設備投資の前に、消費税の二方式を同じ期で比べる</h1>
+  <p class="lead">機械を買う年と買わない年を混ぜると、差の理由が分かりません。これから設備を入れる法人向けに、確認済みの通常分と設備分を分け、同じ課税期間の簡易課税と原則課税を比べます。</p>
+  <p><a href="vat-equipment-checklist.csv" download>試算と資料確認のCSVを保存</a> · <a href="#records">必要資料へ</a></p>
+</header>
+
+<section class="card" aria-labelledby="use-title">
+  <h2 id="use-title">控除後の国税部分を試算</h2>
+  <p>単一事業区分の比較用です。売上税額と原則課税の控除額は、同じ期・国税部分の円で入力します。設備分を通常分に含めた場合は、重ねて入力しないでください。</p>
+  <fieldset id="check-panel" disabled>
+    <legend class="eyebrow">確認欄</legend>
+    <label class="gate"><input type="checkbox" id="confirmed">課税事業者で、同じ課税期間・単一事業区分の比較です。前々事業年度等の課税売上高、届出の控えと適用期、控除対象、設備分の重複なしを確認しました。</label>
+    <fieldset id="amount-fields" disabled>
+      <legend class="eyebrow">試算用の数字</legend>
+      <div class="inputs">
+        <div><label for="sector">確認済みの事業区分</label><select id="sector"><option value="">選んでください</option><option value="1">第1種（90％）</option><option value="2">第2種（80％）</option><option value="3">第3種（70％）</option><option value="4">第4種（60％）</option><option value="5">第5種（50％）</option><option value="6">第6種（40％）</option></select></div>
+        <div><label for="sales-tax">売上税額（国税・円）</label><input id="sales-tax" type="number" inputmode="numeric" min="0" max="100000000" step="100" required aria-describedby="input-help"></div>
+        <div><label for="regular-credit">通常分の仕入控除税額（円）</label><input id="regular-credit" type="number" inputmode="numeric" min="0" max="100000000" step="1" required aria-describedby="input-help"></div>
+        <div><label for="equipment-credit">設備分の追加仕入控除税額（円）</label><input id="equipment-credit" type="number" inputmode="numeric" min="0" max="100000000" step="1" required aria-describedby="input-help"></div>
+      </div>
+      <p id="input-help">売上税額は100円単位、各金額は1億円まで。控除がないと確認できた場合だけ0円を入れます。法定の端数処理は行いません。</p>
+      <button type="button" id="calculate">比較する</button>
+    </fieldset>
+    <div class="actions" id="ready-controls" hidden>
+      <button type="button" class="secondary" id="load-example">模擬値を入れる</button>
+      <button type="button" class="secondary" id="clear-fields">消去する</button>
+    </div>
+  </fieldset>
+  <p class="status" id="script-status" role="status">試算が動かない場合も、模擬例、資料一覧、CSVを使えます。</p>
+  <noscript><p>JavaScriptは無効です。下の手計算例と資料確認をご利用ください。</p></noscript>
+  <div id="comparison-output" hidden>
+    <dl class="comparison">
+      <div><dt>確認済みのみなし仕入率</dt><dd id="out-rate"></dd></div>
+      <div><dt>簡易課税の差引額</dt><dd id="out-simplified"></dd></div>
+      <div><dt>原則課税・設備なし</dt><dd id="out-before"></dd></div>
+      <div><dt>原則課税・設備あり</dt><dd id="out-after"></dd></div>
+      <div><dt>設備ありの原則 − 簡易</dt><dd id="out-difference"></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="card" aria-labelledby="case-title">
+  <h2 id="case-title">模擬例：設備分の追加控除が234,000円</h2>
+  <p>売上税額（国税）780,000円、通常分の控除234,000円、みなし仕入率50％と仮定します。簡易課税の差引額は390,000円。原則課税の差引額は設備分なしで546,000円、追加控除234,000円を入れると312,000円です。設備ありの原則課税から簡易課税を引くとマイナス78,000円。この例の差が0円になる追加控除は156,000円です。</p>
+  <p>式は、簡易＝売上税額×（1−確認済みのみなし仕入率）、原則（設備あり）＝売上税額−通常控除−設備分の追加控除です。負の数も差引結果のまま示します。還付の可否・金額は判定しません。</p>
+</section>
+
+<section class="card" id="records" aria-labelledby="records-title">
+  <h2 id="records-title">税理士に見せる前に、3つに分ける</h2>
+  <ol>
+    <li><strong>今の方式と次の期。</strong> 今期・次期の期首と期末、基準期間の課税売上高、前期の消費税申告書、簡易課税の選択・不適用の届出控えと受付日を用意します。法人の基準期間は原則、前々事業年度です。</li>
+    <li><strong>通常分の控除。</strong> 売上・仕入の税区分別集計、関連する帳簿や請求書を用意します。未確認の支出は控除額に入れず、別の確認項目にします。</li>
+    <li><strong>設備の追加分。</strong> 見積、契約、納品・検収予定、用途、請求書をひとまとめに。支払日だけで期や控除可否を決めません。通常分との重複がないかを確認します。</li>
+  </ol>
+  <p>基準期間の課税売上高が5,000万円以下でも、届出や適用条件が別にあります。原則の届出時期は対象課税期間の初日の前日まで。選択後の継続適用や、インボイス登録・特例適用後の移行などは個別確認が必要です。</p>
+  <ul>
+    <li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6505.htm">国税庁 No.6505 簡易課税制度（令和8年4月1日現在法令等）</a></li>
+    <li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6401.htm">国税庁 No.6401 仕入控除税額の計算方法</a></li>
+    <li><a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/invoice-review/index.htm">国税庁 令和8年度税制改正 インボイス関連</a></li>
+  </ul>
+</section>
+
+<section class="card" aria-labelledby="engagement-title">
+  <h2 id="engagement-title">申告まで依頼する場合</h2>
+  <p>YUIUNIの法人決算・申告のみは、日本法人の年商2,000万円以下で対象1事業年度150,000円（税抜）。対象年度の記帳整理、法人税・地方税・該当する消費税の申告業務を含みます。税法上の基準期間の課税売上高とは別の条件です。料金と業務範囲は契約前に確認できます。</p>
+  <p>YUIUNIは資料整理や進行連絡を担当し、税務判断と申告は正式に受任する税理士が担当します。<a href="https://yuiuni.co.jp/ja/services/corporate-closing/">YUIUNIの法人決算・申告の料金と業務範囲</a> · <a href="https://yuiuni.co.jp/ja/partners/tsuji-naoyuki/">辻 尚之税理士事務所の登録情報</a></p>
+</section>
+
+<footer><p>YUIUNIが提供する無料の試算です。申告方式の適否、地方消費税、中間納付、申告の端数処理は扱いません。複数事業、インボイスの経過措置や控除制限が絡む場合は確認から始めてください。入力は保存・送信しません。</p>
+<p>資料は端末内に保管してください。このページに添付する機能はありません。<a href="index.html">会計費用比較ツールへ戻る</a> · <a href="privacy.html">プライバシー</a></p></footer>
+</main></body></html>

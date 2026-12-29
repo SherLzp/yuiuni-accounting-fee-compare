@@ -7,7 +7,7 @@ Free local calculators for comparing accounting quotes and estimating 2026 sole-
 - Figures are neither stored nor sent. External links do not contain input amounts.
 - Made by YUIUNI (operated by 株式会社 AIRAX). Commercial relationship is disclosed; this is not an independent market ranking or formal tax advice.
 
-## Three included local tools (different scope & limits)
+## Four local tools and their scope
 
 1. **Annual Accounting Fee Compare — [`index.html`](https://sherlzp.github.io/yuiuni-accounting-fee-compare/) + `quote-comparison-template.csv`**
    - Pure arithmetic quote comparator (`monthly × billed months + closing + necessary extras`). **Not a tax calculator.**
@@ -21,13 +21,17 @@ Free local calculators for comparing accounting quotes and estimating 2026 sole-
    - Consecutive full 12-month fiscal year FIFO loss carryforward simulator starting on or after 2026-04-01 (annual taxable income <= ¥1B), verified Dec 28, 2026 against primary government rules: [NTA No.5762](https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5762.htm) (10-year FIFO carryforward for FYs >= 2018-04-01 / 9 years prior; SME 100% vs non-SME 50% cap; continuous filing; specific-control restriction for prior-year losses), [NTA No.5763](https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5763.htm) (SME carryback requiring continuous prior blue returns, timely loss-year return & simultaneous claim; non-SME suspended for FYs ending through 2028-03-31), [NTA No.5100](https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5100.htm) (new-company blue return due the day before the earlier of the 3-month elapsed date and FY1 end), [NTA No.5930](https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5930.htm) (7-year ordinary / 10-year blue-loss & white disaster-loss retention from day after filing deadline, plus R8.4.1+ 7-year related-party docs), [NTA No.5759](https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5759.htm) & [MOF corporate tax guidance](https://www.mof.go.jp/tax_policy/summary/corporation/c01.htm) (15% SME measure through 2027-03-31 starts, statutory 19% from 2027-04-01 unless extended, 19% excluded SME, 23.2% over ¥8M & non-SME), Local Corporate Tax Act (10.3%), [NTA Defense Special Corporate Tax leaflet](https://www.nta.go.jp/publication/pamph/pdf/0025004-109_1.pdf) (4% over ¥5M base), [NTA Guideline](https://www.nta.go.jp/law/jimu-unei/hojin/000703-3/01.htm) (updated Jun 30, 2026, revoking blue approval from the 2nd consecutive late/unfiled FY onward), and [MIC corporate inhabitant tax](https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/150790_08.html) / [Tokyo Metropolitan Tax Bureau](https://www.tax.metro.tokyo.lg.jp/kazei/work/houjinji).
    - Separates active deficit companies (published bands excl. tax, applicable VAT filing included) from dormant zero-operations filings (¥40,000 excl. tax, ¥0 turnover required, separate pre-confirmed VAT handling), guards quote differences behind matching billed months + same-scope confirmation, and keeps per-capita local tax user-entered.
 
+4. **Corporate consumption tax before an equipment purchase ([Japanese comparison and checklist](https://sherlzp.github.io/yuiuni-accounting-fee-compare/vat-equipment.html))**
+   - Compares the national portion for one period using previously verified ordinary and additional equipment input credits. It does not determine eligibility, file returns, calculate local tax, or promise refunds. Includes a worked example and an editable local CSV.
+   - References: [NTA No.6505](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6505.htm), [NTA No.6401](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6401.htm) and [2026 invoice updates](https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/invoice-review/index.htm). The comparison stays offline after the page loads.
+
 ## Run locally & test
 
-Serve this directory using a local HTTP server and open `index.html`, `sole-vs-corp.html` or `deficit-loss.html`. No build or dependencies.
+Serve this directory using a local HTTP server and open `index.html`, `sole-vs-corp.html` or `deficit-loss.html`, or `vat-equipment.html`. No build or dependencies.
 
 ```sh
 python3 -m http.server 8190 --bind 127.0.0.1
-node --test compare.test.mjs sole-vs-corp.test.mjs deficit-loss.test.mjs
+node --test ./*.test.mjs
 ```
 
 ## Load as an unpacked Chrome extension
