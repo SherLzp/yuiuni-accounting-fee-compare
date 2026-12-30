@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>役員社宅の負担額と契約前チェック | YUIUNI</title>
+<meta name="description" content="小規模な役員向け借上げ社宅の契約前チェック。共用部分を含む面積と課税標準額から月額の賃貸料相当額を試算し、確認に使えるCSVを保存。">
+<link rel="canonical" href="https://sherlzp.github.io/yuiuni-accounting-fee-compare/director-housing.html">
+<meta property="og:title" content="役員社宅の負担額と契約前チェック | YUIUNI">
+<meta property="og:description" content="法人契約の社宅を対象に、資料がある場合だけ本人負担を比較。">
+<meta property="og:image" content="https://sherlzp.github.io/yuiuni-accounting-fee-compare/diagrams/director-housing-example.webp">
+<link rel="stylesheet" href="director-housing.css">
+<script type="module" src="director-housing-app.mjs"></script>
+</head>
+<body><main>
+<header>
+  <span class="eyebrow">YUIUNI / 法人の契約・決算準備</span>
+  <h1>役員社宅の本人負担を、契約する前に確かめる</h1>
+  <p class="lead">法人が借りて役員に貸す小規模な住宅が対象です。部屋の面積だけで決めず、共用部分の按分と建物・敷地の課税標準額を確かめてから、毎月の本人負担を試算と照合します。</p>
+  <p><a href="director-housing-checklist.csv" download>試算・資料チェックCSVを保存</a> · <a href="#records">先にそろえる資料</a></p>
+</header>
+
+<section class="card" aria-labelledby="scope-title">
+  <h2 id="scope-title">どの数字がまだ足りない？</h2>
+  <p>家主への家賃だけでは、小規模な役員社宅の賃貸料相当額は決まりません。家主に払う家賃の50％が関わるのは、小規模ではない借上げ住宅の別の算式です。国税庁の小規模住宅の面積上限は、法定耐用年数が30年以下なら132㎡、30年を超える場合は99㎡です。区分所有の建物は専用部分に按分した共用部分を加えます。</p>
+  <p>豪華社宅、他の住宅区分、個人名義の契約や現金の住宅手当、使用人向け社宅は計算対象外です。建物の築年数を法定耐用年数の代わりには使いません。</p>
+</section>
+
+<section class="card" aria-labelledby="calc-title">
+  <h2 id="calc-title">小規模な借上げ社宅の月額を照合</h2>
+  <fieldset id="inputs-panel" disabled>
+    <legend class="eyebrow">前提確認</legend>
+    <label class="gate"><input type="checkbox" id="confirmed">会社が契約して役員に貸す非豪華な住宅であること、法定耐用年数、按分後の面積、対象年度・対象住戸の建物と敷地の固定資産税課税標準額を確認しました。</label>
+    <fieldset id="value-fields" disabled>
+      <legend class="eyebrow">確認済みの資料から入力</legend>
+      <div class="inputs">
+        <div><label for="life">建物の法定耐用年数（年）</label><input id="life" inputmode="numeric" type="text" maxlength="3" aria-describedby="input-note"></div>
+        <div><label for="private-area">専用部分の床面積（㎡）</label><input id="private-area" inputmode="decimal" type="text" maxlength="6" aria-describedby="input-note"></div>
+        <div><label for="shared-area">按分後の共用部分（㎡）</label><input id="shared-area" inputmode="decimal" type="text" maxlength="6" aria-describedby="input-note"></div>
+        <div><label for="building">建物の固定資産税課税標準額（円）</label><input id="building" inputmode="numeric" type="text" maxlength="10" aria-describedby="input-note"></div>
+        <div><label for="land">敷地の固定資産税課税標準額（円）</label><input id="land" inputmode="numeric" type="text" maxlength="10" aria-describedby="input-note"></div>
+        <div><label for="received">月の本人負担額（案または実収、円）</label><input id="received" inputmode="numeric" type="text" maxlength="10" aria-describedby="input-note"></div>
+      </div>
+      <p id="input-note">すべて半角。金額はカンマなしの整数で10億円まで、面積は小数第2位まで。0は資料で0と確認できた欄だけに入力します。資料が分からないときは試算を止めてください。</p>
+      <button type="button" id="calculate">月額を試算する</button>
+    </fieldset>
+    <div class="actions" id="ready-controls" hidden>
+      <button type="button" class="secondary" id="load-example">模擬値を入れる</button>
+      <button type="button" class="secondary" id="reset">消去する</button>
+    </div>
+  </fieldset>
+  <p class="status" id="script-status" role="status">試算が動かない場合も、手計算例、資料一覧、CSVを使えます。</p>
+  <noscript><p>JavaScriptは無効です。下の手計算例と資料一覧をご利用ください。</p></noscript>
+  <div id="output" hidden>
+    <dl class="comparison">
+      <div><dt>共用部分を加えた床面積</dt><dd id="out-area"></dd></div>
+      <div><dt>試算上の月額目安（1円未満切上げ）</dt><dd id="out-guide"></dd></div>
+      <div><dt>本人負担が月額目安を下回る額</dt><dd id="out-short"></dd></div>
+    </dl>
+    <p>差が0円でも、契約名義・面積・課税標準額や徴収記録の確認を省略できるわけではありません。</p>
+  </div>
+</section>
+
+<section class="card" aria-labelledby="example-title">
+  <h2 id="example-title">模擬例：62㎡の専用部分と共用按分4㎡</h2>
+  <p>小規模な住宅として、建物の課税標準額600万円、敷地400万円、床面積66㎡を仮定します。12,000円（600万円×0.2％）＋240円（12円×66÷3.3）＋8,800円（400万円×0.22％）＝月21,040円。</p>
+  <p>本人負担が月18,000円なら、目安との差は3,040円です。これは資料確認のための差額。給与課税額や源泉税額は出しません。</p>
+</section>
+
+<section class="card" id="records" aria-labelledby="records-title">
+  <h2 id="records-title">契約・給与処理の前にそろえる資料</h2>
+  <ol>
+    <li><strong>会社名義と貸与条件。</strong> 賃貸借契約案、役員への貸与条件、入居と負担開始の月を分けて確認。家賃・駐車場・光熱費などの内訳が分からない場合は契約明細を確かめます。</li>
+    <li><strong>床面積と法定耐用年数。</strong> 専用面積と、対象住戸に割り当てた共用面積を分けて控えます。構造や面積の根拠、豪華社宅に当たらないかを確認します。</li>
+    <li><strong>対象年度の課税標準額。</strong> 建物分と敷地分を別に、対象住戸に対応する金額で確認。共用部分の扱いを含め、固定資産税額や家主への家賃で代用しません。</li>
+    <li><strong>毎月の本人負担。</strong> 決めた額と給与明細・入金など実際に受け取った記録を別に保存。資料不足は保留として税理士につなぎます。</li>
+  </ol>
+  <ul class="sources">
+    <li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2600.htm">国税庁 No.2600（令和8年4月1日現在法令等）</a></li>
+    <li><a href="https://www.nta.go.jp/law/shitsugi/gensen/03/28.htm">共用部分の取扱い（令和8年8月1日現在の法令等に基づくQ&amp;A）</a></li>
+    <li><a href="https://www.nta.go.jp/law/shitsugi/gensen/03/04.htm">固定資産税の課税標準額に関する国税庁Q&amp;A</a></li>
+    <li><a href="https://yuiuni.co.jp/ja/insights/director-company-housing-rent-calculation/">YUIUNIの既存ガイドで他の社宅区分を確認する</a></li>
+  </ul>
+</section>
+
+<section class="card" aria-labelledby="service-title">
+  <h2 id="service-title">法人の決算・申告も依頼する場合</h2>
+  <p>YUIUNIの法人決算・申告のみは、日本法人の年商2,000万円以下で対象1事業年度150,000円（税抜）。対象年度の記帳整理と法人税・地方税・該当する消費税の申告業務を含みます。社宅の導入や毎月の給与処理も相談する場合は、契約前にどこまで依頼するかを別に確認してください。</p>
+  <p>YUIUNIは資料整理や連絡を担当し、税務判断と申告は正式に受任する税理士が担当します。<a href="https://yuiuni.co.jp/ja/services/corporate-closing/">法人決算の公開料金と業務範囲</a></p>
+</section>
+
+<footer><p>YUIUNIが提供する無料ツールです。入力は保存・送信しません。整数円の目安は確認用の切上げであり、法定端数処理ではありません。入力や証憑は端末内で管理してください。</p>
+<p><a href="index.html">会計費用比較へ戻る</a> · <a href="privacy.html">プライバシー</a></p></footer>
+</main></body></html>

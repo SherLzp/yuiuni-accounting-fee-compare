@@ -7,7 +7,7 @@ Free local calculators for comparing accounting quotes and estimating 2026 sole-
 - Figures are neither stored nor sent. External links do not contain input amounts.
 - Made by YUIUNI (operated by 株式会社 AIRAX). Commercial relationship is disclosed; this is not an independent market ranking or formal tax advice.
 
-## Four local tools and their scope
+## Five local tools and their scope
 
 1. **Annual Accounting Fee Compare — [`index.html`](https://sherlzp.github.io/yuiuni-accounting-fee-compare/) + `quote-comparison-template.csv`**
    - Pure arithmetic quote comparator (`monthly × billed months + closing + necessary extras`). **Not a tax calculator.**
@@ -25,9 +25,13 @@ Free local calculators for comparing accounting quotes and estimating 2026 sole-
    - Compares the national portion for one period using previously verified ordinary and additional equipment input credits. It does not determine eligibility, file returns, calculate local tax, or promise refunds. Includes a worked example and an editable local CSV.
    - References: [NTA No.6505](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6505.htm), [NTA No.6401](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6401.htm) and [2026 invoice updates](https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/invoice-review/index.htm). The comparison stays offline after the page loads.
 
+5. **Director housing before the lease ([Japanese checklist and comparison](https://sherlzp.github.io/yuiuni-accounting-fee-compare/director-housing.html))**
+   - Small, non-luxury homes rented by the Japanese company and lent to a director. Separates private and confirmed apportioned shared area, and leaves results blank for incomplete input or a different housing category. Arithmetic only; never determines payroll tax or tax savings.
+   - Inputs stay in the browser and the CSV is editable locally. Rule sources: [NTA No.2600](https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2600.htm), [common areas](https://www.nta.go.jp/law/shitsugi/gensen/03/28.htm) and [fixed asset tax basis](https://www.nta.go.jp/law/shitsugi/gensen/03/04.htm).
+
 ## Run locally & test
 
-Serve this directory using a local HTTP server and open `index.html`, `sole-vs-corp.html` or `deficit-loss.html`, or `vat-equipment.html`. No build or dependencies.
+Serve this directory using a local HTTP server and open `index.html`, `sole-vs-corp.html` or `deficit-loss.html`, `vat-equipment.html`, or `director-housing.html`. No build or dependencies.
 
 ```sh
 python3 -m http.server 8190 --bind 127.0.0.1
