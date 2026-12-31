@@ -7,7 +7,7 @@ Free local calculators for comparing accounting quotes and estimating 2026 sole-
 - Figures are neither stored nor sent. External links do not contain input amounts.
 - Made by YUIUNI (operated by 株式会社 AIRAX). Commercial relationship is disclosed; this is not an independent market ranking or formal tax advice.
 
-## Five local tools and their scope
+## Six local tools and their scope
 
 1. **Annual Accounting Fee Compare — [`index.html`](https://sherlzp.github.io/yuiuni-accounting-fee-compare/) + `quote-comparison-template.csv`**
    - Pure arithmetic quote comparator (`monthly × billed months + closing + necessary extras`). **Not a tax calculator.**
@@ -29,9 +29,13 @@ Free local calculators for comparing accounting quotes and estimating 2026 sole-
    - Small, non-luxury homes rented by the Japanese company and lent to a director. Separates private and confirmed apportioned shared area, and leaves results blank for incomplete input or a different housing category. Arithmetic only; never determines payroll tax or tax savings.
    - Inputs stay in the browser and the CSV is editable locally. Rule sources: [NTA No.2600](https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2600.htm), [common areas](https://www.nta.go.jp/law/shitsugi/gensen/03/28.htm) and [fixed asset tax basis](https://www.nta.go.jp/law/shitsugi/gensen/03/04.htm).
 
+6. **Director bonus notice and payment ([Japanese reconciliation sheet](https://sherlzp.github.io/yuiuni-accounting-fee-compare/bonus-reconcile.html))**
+   - Compares confirmed records per payment, using actual versus notified calendar dates and gross yen. Dates and amounts are not inferred from bank net deposits. No filing, withholding calculation, deadline determination, or deductibility finding.
+   - An editable CSV and script-free examples remain usable offline. [NTA No.5211](https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5211.htm) provides the rule context.
+
 ## Run locally & test
 
-Serve this directory using a local HTTP server and open `index.html`, `sole-vs-corp.html` or `deficit-loss.html`, `vat-equipment.html`, or `director-housing.html`. No build or dependencies.
+Serve this directory using a local HTTP server and open `index.html`, `sole-vs-corp.html` or `deficit-loss.html`, `vat-equipment.html`, `director-housing.html`, or `bonus-reconcile.html`. No build or dependencies.
 
 ```sh
 python3 -m http.server 8190 --bind 127.0.0.1

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>役員賞与の届出と支給実績の照合表 | YUIUNI</title>
+<meta name="description" content="事前確定届出給与の支給日と控除前の支給額を1回ずつ照合。資料不足は保留。法人決算の準備に使える無料の照合表とCSVです。">
+<link rel="canonical" href="https://sherlzp.github.io/yuiuni-accounting-fee-compare/bonus-reconcile.html">
+<meta property="og:title" content="役員賞与の届出と支給実績の照合表 | YUIUNI">
+<meta property="og:image" content="https://sherlzp.github.io/yuiuni-accounting-fee-compare/diagrams/bonus-reconcile-differences.webp">
+<link rel="stylesheet" href="bonus-reconcile.css">
+<script type="module" src="bonus-reconcile-app.mjs"></script>
+</head><body><main>
+<header>
+<span class="eyebrow">YUIUNI / 法人の決算準備</span>
+<h1>役員賞与の届出と実績を、支給ごとに照合する</h1>
+<p class="lead">事前確定届出給与を届け出た金銭支給が対象です。届出書と付表の支給日・支給額を、給与資料や実際の支給記録と照合します。金額が同じでも、日付の差は別に残します。</p>
+<p><a href="bonus-reconcile-checklist.csv" download>記入用CSVを保存</a> · <a href="#records">税理士に渡す資料を先に見る</a></p>
+</header>
+<section class="card" aria-labelledby="compare-title">
+<h2 id="compare-title">同じ支給の前後を並べる</h2>
+<p>1行につき、同じ法人・同じ役員・同じ支給回。実績金額には、税や保険料などを控除する前の総支給額を入れ、銀行振込の手取額は入れません。</p>
+<fieldset id="entry-panel" disabled><legend class="eyebrow">3行まで試算</legend>
+<div class="actions" id="ready-controls" hidden>
+<button type="button" id="load-example" class="secondary">模擬値を入れる</button>
+<button type="button" id="reset" class="secondary">入力を消去する</button>
+</div>
+<p id="how-to-enter">日付は半角 YYYY-MM-DD（2000年から2099年）。金額は1円以上10億円以下の整数、カンマなし。未支給や記録が不明な行は0円で埋めず、保留にしてください。</p>
+<fieldset class="case"><legend>行 1</legend>
+<label class="gate"><input type="checkbox" id="row-1-confirm">同じ法人・役員・支給回で、届出控えと実績記録を確認しました。</label>
+<div class="inputs">
+<div><label for="row-1-notice-date">届出の支給日</label><input id="row-1-notice-date" type="text" inputmode="text" maxlength="10" placeholder="YYYY-MM-DD" aria-describedby="how-to-enter"></div>
+<div><label for="row-1-notice-gross">届出の支給額（円）</label><input id="row-1-notice-gross" type="text" inputmode="numeric" maxlength="10" aria-describedby="how-to-enter"></div>
+<div><label for="row-1-paid-date">実際の支給日</label><input id="row-1-paid-date" type="text" inputmode="text" maxlength="10" placeholder="YYYY-MM-DD" aria-describedby="how-to-enter"></div>
+<div><label for="row-1-paid-gross">実際の総支給額（円・控除前）</label><input id="row-1-paid-gross" type="text" inputmode="numeric" maxlength="10" aria-describedby="how-to-enter"></div>
+</div><p class="caseResult"><strong id="row-1-status">未照合</strong><output aria-label="実績と届出の日数差" id="row-1-days"></output><output aria-label="実績と届出の金額差" id="row-1-yen"></output></p></fieldset>
+<fieldset class="case"><legend>行 2</legend>
+<label class="gate"><input type="checkbox" id="row-2-confirm">同じ法人・役員・支給回で、届出控えと実績記録を確認しました。</label>
+<div class="inputs">
+<div><label for="row-2-notice-date">届出の支給日</label><input id="row-2-notice-date" type="text" inputmode="text" maxlength="10" placeholder="YYYY-MM-DD" aria-describedby="how-to-enter"></div>
+<div><label for="row-2-notice-gross">届出の支給額（円）</label><input id="row-2-notice-gross" type="text" inputmode="numeric" maxlength="10" aria-describedby="how-to-enter"></div>
+<div><label for="row-2-paid-date">実際の支給日</label><input id="row-2-paid-date" type="text" inputmode="text" maxlength="10" placeholder="YYYY-MM-DD" aria-describedby="how-to-enter"></div>
+<div><label for="row-2-paid-gross">実際の総支給額（円・控除前）</label><input id="row-2-paid-gross" type="text" inputmode="numeric" maxlength="10" aria-describedby="how-to-enter"></div>
+</div><p class="caseResult"><strong id="row-2-status">未照合</strong><output aria-label="実績と届出の日数差" id="row-2-days"></output><output aria-label="実績と届出の金額差" id="row-2-yen"></output></p></fieldset>
+<fieldset class="case"><legend>行 3</legend>
+<label class="gate"><input type="checkbox" id="row-3-confirm">同じ法人・役員・支給回で、届出控えと実績記録を確認しました。</label>
+<div class="inputs">
+<div><label for="row-3-notice-date">届出の支給日</label><input id="row-3-notice-date" type="text" inputmode="text" maxlength="10" placeholder="YYYY-MM-DD" aria-describedby="how-to-enter"></div>
+<div><label for="row-3-notice-gross">届出の支給額（円）</label><input id="row-3-notice-gross" type="text" inputmode="numeric" maxlength="10" aria-describedby="how-to-enter"></div>
+<div><label for="row-3-paid-date">実際の支給日</label><input id="row-3-paid-date" type="text" inputmode="text" maxlength="10" placeholder="YYYY-MM-DD" aria-describedby="how-to-enter"></div>
+<div><label for="row-3-paid-gross">実際の総支給額（円・控除前）</label><input id="row-3-paid-gross" type="text" inputmode="numeric" maxlength="10" aria-describedby="how-to-enter"></div>
+</div><p class="caseResult"><strong id="row-3-status">未照合</strong><output aria-label="実績と届出の日数差" id="row-3-days"></output><output aria-label="実績と届出の金額差" id="row-3-yen"></output></p></fieldset>
+<button type="button" id="calculate">支給を照合する</button></fieldset>
+<p class="status" id="script-status" role="status">試算が動かない場合も、手計算例、資料一覧、CSVを使えます。</p>
+<noscript><p>JavaScriptは無効です。手計算例と資料一覧をご利用ください。</p></noscript>
+<p>差は実績から届出を引いた値です。日付は暦日で比較し、休日による調整はしません。一致は資料上の一行の照合結果で、届出の有効性や損金算入の判定ではありません。</p>
+</section>
+<section class="card" aria-labelledby="example-title">
+<h2 id="example-title">模擬例：0円差でも、日付の確認は残る</h2>
+<ul>
+<li>日付のみ違う：届出は2026年12月25日・60万円、実績は12月28日・60万円。暦日差は3日、金額差は0円。</li>
+<li>金額のみ違う：同じ支給日で届出60万円、実績50万円。暦日差は0日、金額差はマイナス10万円。</li>
+<li>一行一致：同じ支給日で届出・実績がともに40万円なら、0日・0円です。別の支給回の結果までは示しません。</li>
+</ul>
+<p>未確認の行は空欄のまま。複数回の差を合計して0円に見せず、支給ごとの日付と控除前金額を残してください。</p>
+</section>
+<section class="card" id="records" aria-labelledby="records-title">
+<h2 id="records-title">決算前に、四つの資料を同じ支給回でそろえる</h2>
+<ol>
+<li><strong>決議資料。</strong> 対象の役員、職務執行期間、決議した支給時期と金額を確認。</li>
+<li><strong>届出控えと付表。</strong> 変更届がある場合は、先の控えと分けて、どの支給に対応するかを確かめる。</li>
+<li><strong>給与台帳・賞与明細。</strong> 税・保険料などの控除前の支給額と、控除後の手取額を別々に残す。</li>
+<li><strong>実績記録。</strong> 支給日と送金履歴を照合。振込予約、決済、給与資料の日付が違えば、元の資料を残す。日付の一つを都合よく選ばない。</li>
+</ol>
+<p>届出期限、届出の例外、変更・未払・不支給の場合、複数回の支給の税務上の扱いはこの表では決めません。差がある場合も一致した場合も、対象期間全体の資料とともに正式に受任する税理士に確認します。</p>
+<ul class="sources">
+<li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5211.htm">国税庁 No.5211 役員に対する給与（令和8年4月1日現在法令等）</a></li>
+<li><a href="https://www.nta.go.jp/taxes/tetsuzuki/shinsei/annai/hojin/annai/5104.htm">国税庁 事前確定届出給与の届出手続</a></li>
+<li><a href="https://yuiuni.co.jp/ja/insights/tax-founder-prior-fixed-bonus-notification/">YUIUNIの既存ガイドで届出と制度の概要を確認</a></li>
+</ul>
+</section>
+<section class="card" aria-labelledby="service-title">
+<h2 id="service-title">法人の決算・申告も依頼する場合</h2>
+<p>YUIUNIの法人決算・申告のみは、日本法人の年商2,000万円以下で対象1事業年度150,000円（税抜）。対象年度の記帳整理と法人税・地方税・該当する消費税の申告業務を含みます。役員報酬の設計や届出、給与計算も依頼する場合は、契約前に業務範囲を別に確認してください。</p>
+<p>YUIUNIは資料整理や連絡を担い、個別の税務判断・申告は正式に受任する税理士が行います。<a href="https://yuiuni.co.jp/ja/services/corporate-closing/">法人決算の公開料金と業務範囲</a></p>
+</section>
+<footer><p>入力値は保存・送信しません。氏名、口座番号などは入力せず、証憑は端末内で管理してください。CSVは空の記入欄と模擬行を含む固定ファイルです。</p>
+<p><a href="index.html">会計費用の比較へ戻る</a> · <a href="privacy.html">プライバシー</a></p></footer></main></body></html>
