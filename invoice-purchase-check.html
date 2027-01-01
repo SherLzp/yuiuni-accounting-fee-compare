@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>インボイスの仕入れチェック：1万円未満と7割控除 | YUIUNI</title>
+<meta name="description" content="2026年9月以後の国内仕入れ1件を、少額特例、インボイス保存、未登録先の経過措置に分けて概算。資料が足りない取引は0円にせず保留にします。">
+<link rel="canonical" href="https://sherlzp.github.io/yuiuni-accounting-fee-compare/invoice-purchase-check.html">
+<meta property="og:title" content="インボイスの仕入れチェック：1万円未満と7割控除 | YUIUNI">
+<meta property="og:image" content="https://sherlzp.github.io/yuiuni-accounting-fee-compare/diagrams/invoice-purchase-examples.webp">
+<meta property="og:image:alt" content="税込9,900円を少額特例で試算すると控除相当900円。税込11,000円を2026年10月1日以後の7割控除で試算すると700円。">
+<link rel="stylesheet" href="invoice-purchase-check.css">
+<script type="module" src="invoice-purchase-check-app.mjs"></script>
+</head>
+<body><main>
+<header>
+<p class="eyebrow">YUIUNI / 法人の消費税</p>
+<h1>少額特例か、7割控除か。<br>仕入れ1件を先に確かめる</h1>
+<p class="lead">同じ未登録先でも、1回の取引が税込1万円未満で少額特例に該当するなら、所定の帳簿の保存で控除の対象になります。対象外なら、取引日と資料に応じて経過措置を確認します。</p>
+<p class="links"><a href="invoice-purchase-checklist.csv" download>検算用CSVを保存</a> <a href="#examples">先に試算例を見る</a></p>
+</header>
+<section aria-labelledby="check">
+<h2 id="check">税込額と取引日で試算</h2>
+<p>一般課税の法人で、2026年9月1日から2027年12月31日までの1回の国内課税仕入れが対象です。標準税率10%、全額を課税売上げに対応させる前提で、返品や値引き、他の特例は扱いません。</p>
+<p id="script-status" class="info">自動試算が使えないときは、下の例とCSVで検算できます。</p>
+<noscript><p>JavaScriptが無効です。このページの試算例とCSVはそのまま使えます。</p></noscript>
+<fieldset id="purchase-controls" disabled>
+<legend>資料で確認した項目だけを入力</legend>
+<div class="grid">
+<label>課税仕入れの日<input id="purchase-date" type="date"></label>
+<label>1回の取引額（税込、円）<input id="gross" type="text" inputmode="numeric" maxlength="8" aria-describedby="gross-help"></label>
+<label>自社は少額特例の対象か<select id="small"><option value="">未確認</option><option value="yes">対象と確認済み</option><option value="no">対象外と確認済み</option></select></label>
+<label>仕入先の登録状況（取引日時点）<select id="seller"><option value="">未確認</option><option value="registered">登録あり</option><option value="unregistered">登録なし</option></select></label>
+</div>
+<p class="hint" id="gross-help">支払日や請求書の発行日ではなく、課税仕入れの日。入力額は半角整数、カンマなし。月まとめ請求の場合も、元の取引単位を確認してください。</p>
+<label class="choice"><input id="ledger" type="checkbox">必要事項を記載した帳簿を確認した。</label>
+<label class="choice"><input id="document" type="checkbox">登録先の有効なインボイス、または未登録先の経過措置に必要な請求書等を保存した。</label>
+<label class="choice"><input id="cap" type="checkbox">未登録先の場合、帳簿への経過措置対象の記載と、取引先ごとの上限を超える部分でないことを確認した。</label>
+<div class="actions">
+<button id="calculate" type="button">仕入れを試算する</button>
+<button id="sample" type="button" class="secondary">11,000円の例を入れる</button>
+</div>
+</fieldset>
+<p id="result" role="status" aria-live="polite">まだ試算していません。</p>
+<p class="hint">控除相当額の比較は税込額 × 10 ÷ 110 × 割合の円未満切り捨てです。申告書の税額・端数処理や実際の納付額を出す計算ではありません。前提が確認できないときは0円ではなく保留にします。</p>
+</section>
+<section id="examples" aria-labelledby="example-title">
+<h2 id="example-title">電卓で追える、三つの例</h2>
+<ul>
+<li>税込9,900円。少額特例が使える法人が必要事項を記載した帳簿を保存。控除相当は900円、全額控除相当との差は0円。</li>
+<li>税込11,000円。未登録先、経過措置の要件を確認済み。2026年9月30日の取引は800円、10月1日の取引は700円。</li>
+<li>税込10,000円ちょうどは少額特例の対象外。未登録先で経過措置の要件を満たす2026年10月1日の取引なら、控除相当は636円、全額控除相当との差は273円。</li>
+</ul>
+<p>たとえば5,000円の商品と7,000円の商品を同時に買ったなら1回の12,000円です。2行に分けて少額特例とはしません。反対に、独立した取引を月末に1枚で請求されたときは、合計額だけで判定しません。</p>
+</section>
+<section aria-labelledby="evidence">
+<h2 id="evidence">経理から税理士へ渡すもの</h2>
+<ol>
+<li>納品・役務の日が分かる記録と、1回の取引単位が分かる明細。</li>
+<li>取引日時点の登録状況と保存した請求書等。未登録先の経過措置なら、帳簿の付記と取引先ごとの集計。</li>
+<li>自社の少額特例の確認結果。国税庁の基準は、基準期間の課税売上高が1億円以下、または特定期間が5,000万円以下。新設法人などは別に確認。</li>
+</ol>
+<p>同じ請求書に複数税率がある、長期契約で仕入れの日が分からない、控除対象外の売上げにも対応する、といった場合はここで試算せず、該当行の資料を残してください。</p>
+<ul>
+<li><a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/111.pdf">国税庁 問111：少額特例の適用要件</a></li>
+<li><a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/112.pdf">国税庁 問112：税込1万円未満の判定単位</a></li>
+<li><a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/113.pdf">国税庁 問113：未登録先の経過措置（令和8年4月改訂）</a></li>
+</ul>
+</section>
+<section aria-labelledby="service">
+<h2 id="service">決算と消費税申告も依頼するなら</h2>
+<p>YUIUNIは経理資料の整理と連絡を支援します。個別の税務判断・税務代理・申告は、正式に受任する辻 尚之税理士事務所（登録番号 第43865号）が担当します。該当する消費税の申告を含む法人決算の業務範囲は、公開料金で確認できます。</p>
+<p class="links"><a href="https://yuiuni.co.jp/ja/pricing/">公開料金を見る</a> <a href="https://yuiuni.co.jp/ja/consultation/">法人の申告範囲を相談</a></p>
+</section>
+<footer><p>YUIUNI提供の無料試算です。入力値の保存・送信はしません。氏名や登録番号は入力不要です。</p>
+<p><a href="index.html">会計費用比較へ戻る</a> ・ <a href="privacy.html">プライバシー</a></p></footer>
+</main></body>
+</html>

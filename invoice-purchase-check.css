@@ -1,0 +1,38 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, "Noto Sans CJK JP", sans-serif;
+  color: #152f2c;
+  background: #f6f5ee;
+  line-height: 1.72;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(60rem, 100% - 2rem); margin: auto; padding: 2.5rem 0; }
+header { padding: clamp(1.1rem, 4vw, 2.8rem); color: #fff; background: #143e37; border-radius: 1.2rem; }
+header a { color: #fef1c7; }
+.eyebrow { margin: 0; color: #e9d594; font-size: .87rem; font-weight: 750; letter-spacing: .08em; }
+h1 { font-size: clamp(1.55rem, 4.4vw, 2.9rem); line-height: 1.32; margin: .4rem 0 1rem; }
+h2 { line-height: 1.45; margin-top: 0; }
+h1, h2, p, li, legend { overflow-wrap: anywhere; }
+.lead { max-width: 43rem; }
+section { background: white; margin-top: 1rem; border: 1px solid #dbe2da; border-radius: 1rem; padding: clamp(1rem, 3.4vw, 2rem); }
+a { color: #0d5b51; text-underline-offset: .22em; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #a05c10; outline-offset: 3px; }
+.links a { display: inline-block; margin-right: 1rem; padding-block: .32rem; }
+fieldset { padding: .9rem; min-inline-size: 0; border: 1px solid #b5c6bb; border-radius: .6rem; }
+legend { font-weight: 700; padding-inline: .35rem; }
+label { font-weight: 620; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.grid input, .grid select { display: block; width: 100%; min-width: 0; padding: .5rem; min-height: 2.75rem; border: 1px solid #7e9d90; border-radius: .35rem; margin-top: .25rem; font: inherit; background: #fff; }
+.choice { display: flex; align-items: start; gap: .55rem; margin: .7rem 0; font-weight: 500; }
+.choice input { flex: none; margin: .35rem 0 0; width: 1.05rem; height: 1.05rem; accent-color: #19705f; }
+.actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1rem; }
+button { border: 1px solid #2d6658; border-radius: .45rem; padding: .58rem .8rem; font: inherit; font-weight: 700; background: #195a4a; color: #fff; min-height: 2.75rem; cursor: pointer; }
+button.secondary { color: #194c40; background: #edf4ec; }
+fieldset:disabled button { opacity: .55; cursor: default; }
+.info, #result { background: #eff6eb; border-left: .24rem solid #327b69; padding: .7rem .85rem; }
+.hint, footer { color: #405b53; font-size: .91rem; }
+footer { margin-top: 1.4rem; }
+li + li { margin-top: .38rem; }
+[hidden] { display: none !important; }
+@media (max-width: 38rem) { .grid { grid-template-columns: minmax(0, 1fr); } }
