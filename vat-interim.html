@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="法人の消費税中間申告の回数を前期の国税額から確認。年1回の場合は、予定申告と仮決算の確認済み金額をブラウザ内で比較できます。CSV付き。">
+  <link rel="canonical" href="https://sherlzp.github.io/yuiuni-accounting-fee-compare/vat-interim.html">
+  <link rel="stylesheet" href="vat-interim.css">
+  <script type="module" src="vat-interim-app.mjs"></script>
+  <title>法人の消費税中間申告｜国税の回数と支出を比較 | YUIUNI</title>
+</head>
+<body>
+<main>
+  <header><a href="index.html">YUIUNI 無料ツール一覧</a><span>ブラウザ内で照合</span></header>
+  <p class="eyebrow">日本の法人向け</p>
+  <h1>消費税の中間申告、国税額を分けて確認する</h1>
+  <p class="lead">前期の確定消費税額から通常の中間申告回数を確認します。年1回なら、手元の予定申告額と仮決算の差引額を並べて、今回の国税の支出差も確認できます。地方消費税は混ぜません。</p>
+
+  <section aria-labelledby="scope-title">
+    <h2 id="scope-title">この表が使える範囲</h2>
+    <p>前期と今期がどちらも12か月で、今期は継続して課税事業者である国内法人の通常ケースです。前期の年税額は中間申告の対象期間末日までに確定した国税のみ。任意の中間申告、課税期間の短縮、期限延長、2027年4月以降の飲食料品の税率引下げに伴う中間申告の特例などは対象外です。</p>
+  </section>
+
+  <form id="interim-form" aria-labelledby="compare-title" method="dialog" autocomplete="off" hidden>
+    <h2 id="compare-title">回数と比較用の金額</h2>
+    <label class="confirmed"><input id="interim-scope" type="checkbox"> 上の対象条件を確認しました</label>
+    <div class="inputs">
+      <div><label for="interim-prior">前期の確定消費税額（国税）</label><input id="interim-prior" type="text" inputmode="numeric" maxlength="10" aria-describedby="interim-hint"></div>
+      <div><label for="interim-scheduled">予定申告の確認済み額（国税）</label><input id="interim-scheduled" type="text" inputmode="numeric" maxlength="10" aria-describedby="interim-hint"></div>
+      <div><label for="interim-provisional">仮決算の確認済み差引額（国税）</label><input id="interim-provisional" type="text" inputmode="text" maxlength="11" aria-describedby="interim-hint"></div>
+    </div>
+    <p id="interim-hint">円・半角整数。10億円まで。仮決算だけ負数も入力可。回数だけ確認するなら前期額のみで足ります。入力欄が空のときは0円と扱いません。</p>
+    <div class="actions"><button type="submit">回数・支出差を確認</button><button type="reset">入力を消す</button></div>
+    <p id="interim-result" role="status" aria-live="polite"></p>
+  </form>
+
+  <section aria-labelledby="manual-title">
+    <h2 id="manual-title">手元の資料で確認する順番</h2>
+    <p id="interim-static" class="notice">計算欄が表示されない場合も、下の表とCSVを使えます。元の申告書や納付書をここに貼る必要はありません。</p>
+    <ol>
+      <li>前期の確定申告書控えに戻り、国税である消費税の年税額を確認。地方消費税を加えた合計や、前期の中間納付後の差引納付額とは区別します。</li>
+      <li>下の表で回数を確認。年1回なら、同じ中間期間の予定申告の確認済み額と仮決算の確認済み差引額を並べます。</li>
+      <li>仮決算がマイナスでも中間時点で還付は受けられません。国税の比較は、予定申告額から、仮決算差引額と0円の大きい方を引きます。正の差は今回の比較上の支出減で、年税額の節税ではありません。</li>
+    </ol>
+    <table>
+      <caption>前期の確定消費税額（国税）と原則の回数</caption>
+      <thead><tr><th scope="col">前期の国税額</th><th scope="col">中間申告</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">48万円以下</th><td>原則不要</td></tr>
+        <tr><th scope="row">48万円超〜400万円以下</th><td>年1回</td></tr>
+        <tr><th scope="row">400万円超〜4,800万円以下</th><td>年3回</td></tr>
+        <tr><th scope="row">4,800万円超</th><td>年11回</td></tr>
+      </tbody>
+    </table>
+    <p><strong>架空例：</strong>前期の国税60万円、今回の予定申告の確認済み額30万円。仮決算の国税差引額が確認済み0円なら、比較上の支出差は30万円。仮決算の金額が未確認なら、支出差はまだ出せません。</p>
+    <p>仮決算による中間申告は期限後に選び直せません。ここでは、提出期限、地方消費税、年税額、届出の要否や正式な納付額を計算しません。</p>
+    <p><a href="vat-interim-checklist.csv" download>確認用CSVをダウンロード</a>。LibreOffice CalcではUTF-8、コンマ区切り、数式を評価する設定で開いてください。例を確認したら、入力列の確認済み数値を差し替えます。空欄と0を区別します。</p>
+  </section>
+
+  <footer>
+    <p>提供：YUIUNI。入力値はこの画面でのみ使用し、ツールからの保存や送信は行いません。個別の税務判断と申告は正式に受任する辻 尚之税理士事務所（登録番号 第43865号）が担当します。</p>
+    <p><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6609.htm">国税庁 No.6609 中間申告の方法</a> ・ <a href="https://laws.e-gov.go.jp/law/363AC0000000108#Mp-At_42">消費税法 第42条から第44条</a></p>
+    <p><a href="https://yuiuni.co.jp/ja/insights/consumption-tax-interim-filing-vs-provisional-closing/">YUIUNIの中間申告ガイド</a> ・ <a href="https://yuiuni.co.jp/ja/pricing/">料金と担当範囲</a> ・ <a href="https://yuiuni.co.jp/ja/consultation/">相談窓口</a></p>
+  </footer>
+</main>
+</body>
+</html>

@@ -7,7 +7,7 @@ Free local calculators for comparing accounting quotes and estimating 2026 sole-
 - Figures are neither stored nor sent. External links do not contain input amounts.
 - Provided by YUIUNI, not an independent market ranking. Formal tax advice and filing are handled by the licensed tax professional you engage; YUIUNI works with 辻 尚之税理士事務所 (registration no. 43865).
 
-## Seven local tools and their scope
+## Eight local tools and their scope
 
 1. **Annual Accounting Fee Compare: [`index.html`](https://sherlzp.github.io/yuiuni-accounting-fee-compare/) + `quote-comparison-template.csv`**
    - Pure arithmetic quote comparator (`monthly × billed months + closing + necessary extras`). **Not a tax calculator.**
@@ -38,9 +38,13 @@ Free local calculators for comparing accounting quotes and estimating 2026 sole-
    - A missing record, unknown registration/eligibility, or unconfirmed transitional requirements is not ¥0. The model is not a statutory filing computation. References: [NTA Q111](https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/111.pdf), [Q112](https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/112.pdf), and [Q113](https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/113.pdf).
    - The CSV uses UTF-8, comma separation and quoted formulas. To recalculate in LibreOffice, choose UTF-8 and comma, and enable Evaluate formulas. Use the sample rows to check whether the import is working before entering your own numeric values.
 
+8. **Corporate consumption tax interim filing ([comparison and CSV](https://sherlzp.github.io/yuiuni-accounting-fee-compare/vat-interim.html))**
+   - Shows the standard filing count for domestic corporations with full-year taxable periods, using prior-year final national consumption tax without the local portion. Compares the two confirmed national amounts only when the standard count is one.
+   - Separates missing figures from a verified ¥0. It neither determines a payment deadline nor calculates the final liability. Uses [NTA No.6609](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6609.htm). The static table and the downloadable CSV remain available without JavaScript.
+
 ## Run locally & test
 
-Serve this directory using a local HTTP server and open `index.html`, `sole-vs-corp.html` or `deficit-loss.html`, `vat-equipment.html`, `director-housing.html`, `bonus-reconcile.html`, or `invoice-purchase-check.html`. No build or dependencies.
+Serve this directory using a local HTTP server and open `index.html`, `sole-vs-corp.html`, `deficit-loss.html`, `vat-equipment.html`, `director-housing.html`, `bonus-reconcile.html`, `invoice-purchase-check.html` or `vat-interim.html`. No build or dependencies.
 
 ```sh
 python3 -m http.server 8190 --bind 127.0.0.1
